@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03050A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#534AB7" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="فنوكس">
+<link rel="manifest" href="/manifest.json">
+<!-- fnx-favicon v3 — الأيقونة الرسمية الموحدة -->
+<!-- الأولوية: SVG → PNG 32 → ICO → Apple Touch -->
+<link rel="icon" type="image/png" sizes="96x96"  href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32"  href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16"  href="/favicon-16x16.png">
+<link rel="icon" type="image/x-icon"             href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180"     href="/apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed"         href="/apple-touch-icon.png">
+<!-- /fnx-favicon -->
+
+
+<title>مدونة فنوكس | كيف تبيع معرفتك وتحوّل خبرتك إلى دخل رقمي مستدام</title>
+<meta name="description" content="مدونة فنوكس: أدلة عملية للمدربين، الكوتشيز، وصانعي المحتوى — كيف تبيع كورساتك، منتجاتك الرقمية، وجلساتك بباني الكورسات، بدون تعقيدات تقنية.">
+<meta name="keywords" content="بيع كورسات أونلاين، منصة رقمية شاملة، صانع محتوى، كوتش أونلاين، بيع منتجات رقمية، رابط بايو تجاري، خطط مرنة، دخل رقمي مستدام، فنوكس">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://fnoax.com/blog">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مدونة فنوكس — كيف تبيع معرفتك وتحوّل خبرتك إلى دخل رقمي">
+<meta property="og:description" content="أدلة عملية للمدربين وصانعي المحتوى: بيع الكورسات، المنتجات الرقمية، والجلسات عبر منصة رقمية شاملة.">
+<meta property="og:url" content="https://fnoax.com/blog">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مدونة فنوكس — نصائح بيع المعرفة والمنتجات الرقمية">
+<meta name="twitter:description" content="أدلة عملية للمدربين وصانعي المحتوى.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "مدونة فنوكس",
+  "url": "https://fnoax.com/blog",
+  "description": "أدلة ونصائح للمدربين وصانعي المحتوى لبيع معرفتهم ومنتجاتهم الرقمية",
+  "inLanguage": "ar",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Fnoax فنوكس",
+    "url": "https://fnoax.com",
+    "logo": { "@type": "ImageObject", "url": "https://fnoax.com/favicon-512x512.png" }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<script>
+(function () {
+  var FOLLOW_DEVICE = window.__FOLLOW_DEVICE !== false;
+  var d = document.documentElement, mq = null;
+  try { mq = window.matchMedia('(prefers-color-scheme:dark)'); } catch (e) {}
+  function sys() { return FOLLOW_DEVICE && mq ? (mq.matches ? 'dark' : 'light') : 'dark'; }
+  function gm() { try { return localStorage.getItem('fc-theme-mode') || 'auto'; } catch (e) { return 'auto'; } }
+  function resolve() {
+    var m = gm(), s = sys();
+    if (m === 'auto') return s;
+    try { return localStorage.getItem('fc-theme') || localStorage.getItem('theme') || s; } catch (e) { return s; }
+  }
+  function upd(m) {
+    var b = document.querySelectorAll('[data-theme-mode]');
+    for (var i = 0; i < b.length; i++) {
+      var on = b[i].getAttribute('data-theme-mode') === m;
+      b[i].classList.toggle('on', on);
+      b[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  d.setAttribute('data-theme', resolve());
+  window.setThemeMode = function (m) {
+    try { localStorage.setItem('fc-theme-mode', m); } catch (e) {}
+    var t = m === 'auto' ? sys() : m;
+    d.setAttribute('data-theme', t);
+    try { localStorage.setItem('fc-theme', t); } catch (e) {}
+    upd(m);
+  };
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (gm() === 'auto') d.setAttribute('data-theme', sys()); });
+  document.addEventListener('DOMContentLoaded', function () { upd(gm()); });
+})();
+</script>
+
+
+<style>
+:root {
+  --wh: 255,255,255; --bg-rgb: 3,5,10;
+  --fx-t: #e87af6; --rd-t: #fc7f7f;
+  --hero-a: #fff; --hero-b: #b8afff;
+  --nav-shadow: 0 8px 32px rgba(0,0,0,.4);
+  --tl-t: #2dd4bf;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F6FB; --bg2: #FFFFFF; --bg3: #ECEEF8;
+  --wh: 18,20,43; --bg-rgb: 245,246,251;
+  --surf: rgba(255,255,255,.78); --surf2: #EEF0FA; --surf3: rgba(18,20,43,.07);
+  --bdr: rgba(18,20,43,.12); --bdr2: rgba(18,20,43,.20);
+  --ink: #12142B; --ink2: rgba(18,20,43,.74); --ink3: rgba(18,20,43,.60);
+  --pr3: #5B50D6; --fx-t: #A21CAF; --rd-t: #B91C1C;
+  --hero-a: #12142B; --hero-b: #5B50D6;
+  --nav-shadow: 0 6px 24px rgba(18,20,43,.10);
+  --tl-t: #0F766E;
+}
+.theme-ctl { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--bdr2); border-radius: 999px; background: var(--surf); }
+.theme-ctl button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: var(--ink2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: background .2s, color .2s; }
+.theme-ctl button svg { width: 16px; height: 16px; }
+.theme-ctl button:hover { color: var(--ink); }
+.theme-ctl button.on { background: var(--pr); color: #fff; }
+</style>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#03050A;--bg2:#060C14;--bg3:#0B1220;
+  --surf:rgba(255,255,255,.04);--surf2:rgba(255,255,255,.07);
+  --bdr:rgba(255,255,255,.08);--bdr2:rgba(255,255,255,.14);
+  --ink:#EEF4FF;--ink2:rgba(238,244,255,.65);--ink3:rgba(238,244,255,.38);
+  --pr:#534AB7;--pr2:#7B6EF6;--pr3:#9D93FF;
+  --fx:#D946EF;--gr:#26D163;--am:#F59E0B;--rd:#EF4444;
+  --font:'Tajawal',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --r16:16px;--r20:20px;--r24:24px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.65}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.grad{background:linear-gradient(135deg,var(--pr2) 0%,var(--pr3) 50%,var(--fx) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;right:0;left:0;z-index:200;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);background:rgba(var(--bg-rgb),.88);border-bottom:1px solid var(--bdr);transition:box-shadow .3s}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.2rem}
+.logo-icon{width:36px;height:36px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,var(--pr),var(--pr2));display:flex;align-items:center;justify-content:center;box-shadow:0 0 22px rgba(83,74,183,.5);padding:5px}
+.logo-t{background:linear-gradient(135deg,var(--hero-a) 20%,var(--hero-b) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-r{display:flex;gap:10px;align-items:center}
+.btn-o{padding:8px 18px;border-radius:40px;font-size:.84rem;font-weight:700;color:var(--ink2);background:transparent;border:1.5px solid var(--bdr);transition:.2s;font-family:var(--font);white-space:nowrap}
+.btn-o:hover{border-color:var(--pr);color:var(--pr2)}
+.btn-p{padding:9px 20px;border-radius:40px;font-size:.84rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pr),var(--pr2));border:none;font-family:var(--font);cursor:pointer;transition:.2s;white-space:nowrap}
+.btn-p:hover{box-shadow:0 4px 20px rgba(83,74,183,.5)}
+/* Mobile nav */
+.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:7px 5px;background:none;border:1.5px solid var(--bdr);border-radius:10px}
+.nav-ham span{display:block;width:20px;height:2px;background:var(--ink2);border-radius:2px;transition:.3s}
+.nav-ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-ham.open span:nth-child(2){opacity:0}
+.nav-ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;inset:0;z-index:190;background:rgba(var(--bg-rgb),.97);backdrop-filter:blur(28px);padding:80px 24px 40px;flex-direction:column;gap:0}
+.mob-menu.open{display:flex}
+.mob-menu a{display:flex;align-items:center;padding:18px 4px;font-size:1.1rem;font-weight:700;color:var(--ink2);border-bottom:1px solid var(--bdr)}
+.mob-menu a:hover{color:var(--pr3)}
+.mob-btns{display:flex;flex-direction:column;gap:10px;margin-top:28px}
+.mob-btns a{text-align:center;padding:14px;border-radius:14px}
+.mob-menu .theme-ctl{align-self:center;margin-top:24px}
+
+/* ── HERO ── */
+.blog-hero{padding:120px 0 56px;text-align:center;position:relative;overflow:hidden}
+.blog-hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:600px;background:radial-gradient(ellipse,rgba(83,74,183,.18) 0%,transparent 65%);pointer-events:none}
+.blog-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 16px;border-radius:40px;background:rgba(83,74,183,.1);border:1px solid rgba(83,74,183,.25);font-size:.76rem;font-weight:700;color:var(--pr3);margin-bottom:22px}
+.blog-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--pr3);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.blog-hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;letter-spacing:-.04em;margin-bottom:16px;line-height:1.1}
+.blog-hero p{font-size:1rem;color:var(--ink2);max-width:540px;margin:0 auto;line-height:1.8}
+
+/* ── CATEGORIES ── */
+.cats-wrap{padding:44px 0 52px}
+.cats{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.cat{padding:8px 18px;border-radius:40px;font-size:.82rem;font-weight:700;background:var(--surf);border:1px solid var(--bdr);color:var(--ink2);transition:.22s;cursor:pointer;white-space:nowrap}
+.cat:hover,.cat.active{background:rgba(83,74,183,.13);border-color:rgba(83,74,183,.3);color:var(--pr3)}
+
+/* ── FEATURED POST ── */
+.featured{margin-bottom:52px}
+.feat-lbl{font-size:.72rem;font-weight:700;color:var(--ink3);letter-spacing:.06em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.feat-lbl::before,.feat-lbl::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.feat-post{display:grid;grid-template-columns:42% 1fr;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r24);overflow:hidden;transition:.3s}
+.feat-post:hover{border-color:var(--bdr2);transform:translateY(-3px);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.feat-img{background:linear-gradient(135deg,rgba(83,74,183,.18),rgba(217,70,239,.1));display:flex;align-items:center;justify-content:center;min-height:260px;font-size:5rem;position:relative;overflow:hidden}
+.feat-img::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 40% 40%,rgba(83,74,183,.25),transparent 65%)}
+.feat-body{padding:36px 32px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.post-tag{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.7rem;font-weight:700;margin-bottom:14px;width:fit-content}
+.tag-pr{background:rgba(83,74,183,.12);color:var(--pr3)}
+.tag-gr{background:rgba(38,209,99,.1);color:var(--gr)}
+.tag-am{background:rgba(245,158,11,.1);color:var(--am)}
+.tag-fx{background:rgba(217,70,239,.1);color:var(--fx-t)}
+.tag-tl{background:rgba(20,184,166,.1);color:var(--tl-t)}
+.feat-body h2{font-size:clamp(1.2rem,2.5vw,1.55rem);font-weight:900;letter-spacing:-.03em;margin-bottom:12px;line-height:1.25}
+.feat-body p{font-size:.9rem;color:var(--ink2);line-height:1.72;margin-bottom:18px}
+.post-meta{display:flex;align-items:center;gap:14px;font-size:.75rem;color:var(--ink3);flex-wrap:wrap}
+.post-meta span{display:flex;align-items:center;gap:4px}
+.read-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:40px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;font-size:.84rem;font-weight:800;margin-top:18px;transition:.22s;width:fit-content}
+.read-btn:hover{box-shadow:0 6px 22px rgba(83,74,183,.5);transform:translateY(-1px)}
+
+/* ── POSTS GRID ── */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:12px}
+.section-head h2{font-size:1.25rem;font-weight:900}
+.see-all{font-size:.82rem;font-weight:700;color:var(--pr3);display:flex;align-items:center;gap:4px}
+.see-all:hover{color:var(--pr2)}
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:64px}
+.post-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r20);overflow:hidden;transition:.28s;display:flex;flex-direction:column}
+.post-card:hover{border-color:var(--bdr2);transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.post-thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;position:relative;overflow:hidden;flex-shrink:0}
+.post-thumb-glow{position:absolute;inset:0;background:radial-gradient(circle at 40% 40%,var(--g,rgba(83,74,183,.2)),transparent 65%)}
+.post-body{padding:18px;flex:1;display:flex;flex-direction:column}
+.post-body h3{font-size:.95rem;font-weight:800;margin:10px 0 8px;line-height:1.35;letter-spacing:-.02em;flex:1}
+.post-body p{font-size:.8rem;color:var(--ink2);line-height:1.65;margin-bottom:12px}
+.post-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.post-date{font-size:.7rem;color:var(--ink3)}
+.post-min{font-size:.7rem;color:var(--pr3);font-weight:700}
+.post-link{font-size:.78rem;font-weight:700;color:var(--pr3);display:flex;align-items:center;gap:4px}
+.post-link:hover{color:var(--pr2)}
+
+/* ── PAIN STRIP ── */
+.pain-strip{background:linear-gradient(135deg,rgba(83,74,183,.08),rgba(217,70,239,.04));border:1px solid rgba(83,74,183,.18);border-radius:var(--r24);padding:44px 40px;margin-bottom:64px}
+.pain-strip h2{font-size:1.5rem;font-weight:900;letter-spacing:-.04em;margin-bottom:8px}
+.pain-strip>p{font-size:.92rem;color:var(--ink2);margin-bottom:28px;line-height:1.7}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pain-item{background:rgba(var(--wh),.03);border:1px solid var(--bdr);border-radius:14px;padding:18px 16px;display:flex;align-items:flex-start;gap:12px}
+.pain-icon{font-size:1.4rem;flex-shrink:0;margin-top:2px}
+.pain-item p{font-size:.82rem;color:var(--ink2);line-height:1.6}
+.pain-item strong{display:block;font-size:.88rem;font-weight:800;color:var(--ink);margin-bottom:4px}
+
+/* ── NEWSLETTER ── */
+.newsletter{background:linear-gradient(135deg,rgba(83,74,183,.12),rgba(217,70,239,.06));border:1px solid rgba(83,74,183,.22);border-radius:var(--r24);padding:52px 48px;text-align:center;margin-bottom:80px}
+.newsletter h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:900;letter-spacing:-.04em;margin-bottom:10px}
+.newsletter p{font-size:.94rem;color:var(--ink2);max-width:440px;margin:0 auto 28px;line-height:1.75}
+.nl-form{display:flex;gap:10px;max-width:420px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.nl-inp{flex:1;min-width:220px;padding:13px 18px;border-radius:40px;background:rgba(var(--wh),.06);border:1.5px solid var(--bdr2);color:var(--ink);font-family:var(--font);font-size:.9rem;outline:none;transition:.2s}
+.nl-inp:focus{border-color:rgba(83,74,183,.5);box-shadow:0 0 0 3px rgba(83,74,183,.1)}
+.nl-inp::placeholder{color:var(--ink3)}
+.nl-btn{padding:13px 26px;border-radius:40px;background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;font-family:var(--font);font-size:.88rem;font-weight:800;border:none;cursor:pointer;transition:.2s;white-space:nowrap}
+.nl-btn:hover{box-shadow:0 4px 18px rgba(83,74,183,.5)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--bdr);padding:32px 0;text-align:center;color:var(--ink3);font-size:.82rem}
+footer a{color:var(--ink3);margin:0 10px;transition:.2s}
+footer a:hover{color:var(--ink)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .feat-post{grid-template-columns:1fr}
+  .feat-img{min-height:200px}
+  .posts-grid{grid-template-columns:repeat(2,1fr)}
+  .pain-grid{grid-template-columns:repeat(2,1fr)}
+  .newsletter{padding:36px 24px}
+  .feat-body{padding:24px 22px}
+}
+@media(max-width:640px){
+  .blog-hero{padding:100px 0 44px}
+  .posts-grid{grid-template-columns:1fr}
+  .pain-strip{padding:28px 20px}
+  .pain-grid{grid-template-columns:1fr}
+  .newsletter{padding:28px 18px}
+  .nl-form{flex-direction:column;align-items:stretch}
+  .nl-inp{min-width:unset}
+  .nav-r .btn-o{display:none}
+  .nav-r .nav-link{display:none}
+  .nav-ham{display:flex}
+  .nav-r .btn-p{padding:8px 14px;font-size:.8rem}
+  .nav-r .theme-ctl{display:none}
+}
+@media(max-width:400px){
+  .container{padding:0 14px}
+  .feat-body{padding:18px 16px}
+  .feat-body h2{font-size:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="blogNav">
+  <div class="container nav-in">
+    <a href="/" class="logo">
+      <div class="logo-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" width="26" height="26"><g transform="translate(20,19)"><g transform="rotate(-18)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.85"/></g><g transform="rotate(42)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.7"/></g><g transform="rotate(102)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.55"/></g><circle cx="0" cy="0" r="6.2" fill="white"/><circle cx="-11.2" cy="7.2" r="3.3" fill="#D946EF"/><circle cx="15.2" cy="0.8" r="2.6" fill="white" opacity="0.9"/><circle cx="-6.4" cy="-12.1" r="2" fill="white" opacity="0.75"/></g></svg>
+      </div>
+      <span class="logo-t">Fnoax</span>
+    </a>
+    <div class="nav-r">
+      
+<div class="theme-ctl" role="group" aria-label="مظهر الموقع">
+  <button type="button" data-theme-mode="auto" onclick="setThemeMode('auto')" title="تلقائي حسب الجهاز" aria-label="تلقائي حسب الجهاز" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button type="button" data-theme-mode="light" onclick="setThemeMode('light')" title="وضع النهار" aria-label="وضع النهار" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button type="button" data-theme-mode="dark" onclick="setThemeMode('dark')" title="وضع الليل" aria-label="وضع الليل" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div>
+
+      <a href="/courses" class="nav-link" style="padding:7px 14px">🛍️ سوق المنصة</a>
+      
+        <a href="/auth?tab=login" class="btn-o">تسجيل الدخول</a>
+        <a href="/auth?tab=register" class="btn-p">ابدأ مجاناً</a>
+      
+      <button class="nav-ham" id="navHam" onclick="toggleMob()" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="/" onclick="closeMob()">🏠 الرئيسية</a>
+  <a href="/blog" onclick="closeMob()">📝 المدونة</a>
+  <a href="/للمدربين" onclick="closeMob()">🎓 للمدربين</a>
+  <a href="/للمصممين" onclick="closeMob()">🎨 للمصممين</a>
+  <a href="/courses" onclick="closeMob()">🛍️ سوق المنصة</a>
+  
+<div class="theme-ctl" role="group" aria-label="مظهر الموقع">
+  <button type="button" data-theme-mode="auto" onclick="setThemeMode('auto')" title="تلقائي حسب الجهاز" aria-label="تلقائي حسب الجهاز" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button type="button" data-theme-mode="light" onclick="setThemeMode('light')" title="وضع النهار" aria-label="وضع النهار" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button type="button" data-theme-mode="dark" onclick="setThemeMode('dark')" title="وضع الليل" aria-label="وضع الليل" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div>
+
+  <div class="mob-btns">
+    
+      <a href="/auth?tab=login" class="btn-o" onclick="closeMob()">تسجيل الدخول</a>
+      <a href="/auth?tab=register" class="btn-p" onclick="closeMob()">ابدأ مجاناً ←</a>
+    
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="blog-hero">
+  <div class="container">
+    <div class="blog-badge">
+      <span class="blog-badge-dot"></span>
+      📝 مدونة فنوكس
+    </div>
+    <h1>كيف تبيع معرفتك وتحوّلها<br>إلى <span class="grad">دخل رقمي مستدام</span></h1>
+    <p>أدلة عملية للمدربين، الكوتشيز، وصانعي المحتوى — من فكرة أول كورس حتى إدارة منصة رقمية شاملة تبيع وأنت نائم.</p>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="container cats-wrap">
+  <div class="cats" role="navigation" aria-label="تصفية المقالات">
+    <a class="cat active" href="/blog">الكل</a>
+    <a class="cat " href="/blog?cat=courses">🎓 الكورسات</a>
+    <a class="cat " href="/blog?cat=products">📦 المنتجات الرقمية</a>
+    <a class="cat " href="/blog?cat=marketing">📢 التسويق</a>
+    <a class="cat " href="/blog?cat=seo">🔍 السيو</a>
+    <a class="cat " href="/blog?cat=coaching">🧠 الكوتشينغ</a>
+    <a class="cat " href="/blog?cat=tools">🛠 الأدوات</a>
+  </div>
+
+  <!-- ── PAIN STRIP ── -->
+  <div class="pain-strip">
+    <h2>هل تعاني من هذه المشاكل؟ 🤔</h2>
+    <p>أغلب المدربين وصانعي المحتوى يواجهون نفس التحديات قبل اكتشاف المنصة الصحيحة.</p>
+    <div class="pain-grid">
+      <div class="pain-item">
+        <div class="pain-icon">😤</div>
+        <div>
+          <strong>لا أعرف كيف أبيع بدون متجر</strong>
+          <p>تريد تحصيل المال مقابل خبرتك لكن الخيارات التقنية معقدة ومكلفة.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">🔗</div>
+        <div>
+          <strong>روابطي مبعثرة في كل مكان</strong>
+          <p>كورساتك في منصة، ملفاتك في أخرى، جلساتك في كال واحدة وروابطك في البايو فوضى.</p>
+        </div>
+      </div>
+      <div class="pain-item">
+        <div class="pain-icon">💸</div>
+        <div>
+          <strong>العمولات تأكل أرباحي</strong>
+          <p>المنصات العالمية تأخذ 10-30% من كل بيع — وأنت تعمل الجزء الأصعب.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED -->
+  <div class="featured">
+    <div class="feat-lbl">المقال المميز</div>
+    <a class="feat-post" href="/blog/كيف-تبيع-كورسك-الاول" aria-label="كيف تبيع كورسك الأول بدون رسوم منصة — الدليل الكامل 2025">
+      <div class="feat-img" style="background:linear-gradient(135deg,rgba(83,74,183,.18),rgba(217,70,239,.1))">
+        <span style="position:relative;z-index:1;font-size:5rem" aria-hidden="true">🎓</span>
+        <div class="post-thumb-glow" style="--g:rgba(83,74,183,.2)"></div>
+      </div>
+      <div class="feat-body">
+        <span class="post-tag tag-pr">الكورسات</span>
+        <h2>كيف تبيع كورسك الأول <span class="grad">بدون رسوم منصة</span> — الدليل الكامل 2025</h2>
+        <p>اكتشف الطريقة الصحيحة لإنشاء وبيع أول دورة تدريبية لك أونلاين بدون دفع عمولات ضخمة — خطوة بخطوة.</p>
+        <div class="post-meta">
+          <span>📅 مايو 2025</span>
+          <span>⏱ 8 دقائق</span>
+          
+        </div>
+        <div class="read-btn">اقرأ المقال <span aria-hidden="true">←</span></div>
+      </div>
+    </a>
+  </div>
+
+  <!-- POSTS GRID -->
+  <div class="section-head">
+    <h2>أحدث المقالات</h2>
+    <a class="see-all" href="/blog">عرض الكل <span aria-hidden="true">←</span></a>
+  </div>
+  <div class="posts-grid">
+    
+    <a class="post-card" href="/blog/لمن-فنوكس-المستفيدون-من-المنصة" aria-label="لمن صُمِّمت فنوكس؟ — 12 فئة تستفيد من المنصة الرقمية الشاملة">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(83,74,183,.1))">
+        <span style="position:relative;z-index:1" aria-hidden="true">🌐</span>
+        <div class="post-thumb-glow" style="--g:rgba(245,158,11,.15)"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag tag-am">دليل المنصة</span>
+        <h3>لمن صُمِّمت فنوكس؟ — 12 فئة تستفيد من المنصة الرقمية الشاملة</h3>
+        <p>دليل شامل يشرح كيف تستفيد 12 فئة مختلفة من منصة فنوكس — من المدرب إلى المسافر المدوّن — لتحويل معرفتهم وإبداعهم إلى دخل رقمي مستدام.</p>
+        <div class="post-foot">
+          <div>
+            <div class="post-date">📅 مايو 2025</div>
+            <div class="post-min">⏱ 10 دقائق قراءة</div>
+          </div>
+          <span class="post-link">اقرأ <span aria-hidden="true">←</span></span>
+        </div>
+      </div>
+    </a>
+    
+    <a class="post-card" href="/blog/افضل-منصات-بيع-منتجات-رقمية" aria-label="أفضل 5 منصات بيع المنتجات الرقمية للعرب 2025">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(38,209,99,.12),rgba(20,184,166,.08))">
+        <span style="position:relative;z-index:1" aria-hidden="true">🏆</span>
+        <div class="post-thumb-glow" style="--g:rgba(38,209,99,.15)"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag tag-gr">المنتجات الرقمية</span>
+        <h3>أفضل 5 منصات بيع المنتجات الرقمية للعرب 2025</h3>
+        <p>مقارنة موضوعية بين أبرز منصات بيع المنتجات الرقمية لتختار الأنسب لنشاطك وجمهورك العربي.</p>
+        <div class="post-foot">
+          <div>
+            <div class="post-date">📅 أبريل 2025</div>
+            <div class="post-min">⏱ 6 دقائق قراءة</div>
+          </div>
+          <span class="post-link">اقرأ <span aria-hidden="true">←</span></span>
+        </div>
+      </div>
+    </a>
+    
+    <a class="post-card" href="/blog/افضل-منصات-بيع-منتجات-رقمية" aria-label="أفضل 5 منصات بيع المنتجات الرقمية للعرب 2025">
+      <div class="post-thumb" style="background:linear-gradient(135deg,rgba(38,209,99,.12),rgba(20,184,166,.08))">
+        <span style="position:relative;z-index:1" aria-hidden="true">🏆</span>
+        <div class="post-thumb-glow" style="--g:rgba(38,209,99,.15)"></div>
+      </div>
+      <div class="post-body">
+        <span class="post-tag tag-gr">المنتجات الرقمية</span>
+        <h3>أفضل 5 منصات بيع المنتجات الرقمية للعرب 2025</h3>
+        <p>مقارنة موضوعية بين أبرز منصات بيع المنتجات الرقمية لتختار الأنسب لنشاطك وجمهورك العربي.</p>
+        <div class="post-foot">
+          <div>
+            <div class="post-date">📅 أبريل 2025</div>
+            <div class="post-min">⏱ 6 دقائق قراءة</div>
+          </div>
+          <span class="post-link">اقرأ <span aria-hidden="true">←</span></span>
+        </div>
+      </div>
+    </a>
+    
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <h2>لا تفوّت مقالاً <span class="grad">واحداً</span> 📬</h2>
+    <p>نشرة أسبوعية للمدربين وصانعي المحتوى — نصائح حصرية لبيع معرفتك وإدارة منصتك الرقمية الشاملة.</p>
+    <div class="nl-form">
+      <input class="nl-inp" type="email" placeholder="بريدك الإلكتروني" dir="ltr" autocomplete="email" aria-label="البريد الإلكتروني">
+      <button class="nl-btn">اشترك مجاناً</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <a href="/">الرئيسية</a>
+    <a href="/blog">المدونة</a>
+    <a href="/للمدربين">للمدربين</a>
+    <a href="/للمصممين">للمصممين</a>
+    <a href="/auth?tab=register">ابدأ مجاناً</a>
+    <a href="/privacy">الخصوصية</a>
+    <div style="margin-top:16px">© 2026 Fnoax فنوكس — المنصة الرقمية الشاملة للمبدعين</div>
+  </div>
+</footer>
+
+<script src="/static/js/mobile-menu.js"></script>
+<script>
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMob()});
+</script>
+</body>
+</html>

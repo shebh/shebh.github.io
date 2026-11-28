@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+<!-- fnx-favicon v3 — الأيقونة الرسمية الموحدة -->
+<!-- الأولوية: SVG → PNG 32 → ICO → Apple Touch -->
+<link rel="icon" type="image/png" sizes="96x96"  href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32"  href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16"  href="/favicon-16x16.png">
+<link rel="icon" type="image/x-icon"             href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180"     href="/apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed"         href="/apple-touch-icon.png">
+<!-- /fnx-favicon -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#534AB7">
+  <title>سياسة الخصوصية — Fnoax</title>
+  <meta name="description" content="تعرّف على كيفية جمع بيانات المتدربين والمدربين وحمايتها في منصة Fnoax.">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <script>window.__FOLLOW_DEVICE = true;</script>
+  
+<script>
+(function () {
+  var FOLLOW_DEVICE = window.__FOLLOW_DEVICE !== false;
+  var d = document.documentElement, mq = null;
+  try { mq = window.matchMedia('(prefers-color-scheme:dark)'); } catch (e) {}
+  function sys() { return FOLLOW_DEVICE && mq ? (mq.matches ? 'dark' : 'light') : 'dark'; }
+  function gm() { try { return localStorage.getItem('fc-theme-mode') || 'auto'; } catch (e) { return 'auto'; } }
+  function resolve() {
+    var m = gm(), s = sys();
+    if (m === 'auto') return s;
+    try { return localStorage.getItem('fc-theme') || localStorage.getItem('theme') || s; } catch (e) { return s; }
+  }
+  function upd(m) {
+    var b = document.querySelectorAll('[data-theme-mode]');
+    for (var i = 0; i < b.length; i++) {
+      var on = b[i].getAttribute('data-theme-mode') === m;
+      b[i].classList.toggle('on', on);
+      b[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  d.setAttribute('data-theme', resolve());
+  window.setThemeMode = function (m) {
+    try { localStorage.setItem('fc-theme-mode', m); } catch (e) {}
+    var t = m === 'auto' ? sys() : m;
+    d.setAttribute('data-theme', t);
+    try { localStorage.setItem('fc-theme', t); } catch (e) {}
+    upd(m);
+  };
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (gm() === 'auto') d.setAttribute('data-theme', sys()); });
+  document.addEventListener('DOMContentLoaded', function () { upd(gm()); });
+})();
+</script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:      #030508;
+      --bg2:     #060b10;
+      --surface: rgba(255,255,255,.04);
+      --surface2:rgba(255,255,255,.08);
+      --border:  rgba(255,255,255,.09);
+      --ink:     #eef4ff;
+      --ink2:    rgba(238,244,255,.65);
+      --ink3:    rgba(238,244,255,.38);
+      --acc:     #534AB7;
+      --acc2:    #7B6EF6;
+      --teal:    #14B8A6;
+      --font:    'Tajawal', system-ui, sans-serif;
+      --r-card:  16px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font); background: var(--bg); color: var(--ink);
+      direction: rtl; -webkit-font-smoothing: antialiased;
+      overflow-x: hidden; min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+      background-size: 200px; opacity: .7;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    #hdr {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 999;
+      backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(3,5,8,.82);
+      border-bottom: 1px solid rgba(83,74,183,.14);
+    }
+    .hdr-in {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px; height: 66px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; }
+    .logo-m {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--acc), var(--acc2));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 20px rgba(83,74,183,.45); flex-shrink: 0;
+    }
+    .logo-t {
+      background: linear-gradient(135deg, #fff 30%, #b8afff 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hdr-nav { display: flex; align-items: center; gap: 10px; }
+    .btn-sm-g {
+      padding: 8px 18px; border-radius: 40px; font-size: .855rem; font-weight: 700;
+      color: var(--ink); background: transparent; border: 1.5px solid var(--border);
+      transition: .2s; font-family: var(--font);
+    }
+    .btn-sm-g:hover { border-color: var(--acc); color: var(--acc); }
+    .btn-sm-p {
+      padding: 8px 20px; border-radius: 40px; font-size: .855rem; font-weight: 800;
+      color: #fff; background: linear-gradient(135deg, var(--acc), var(--acc2));
+      box-shadow: 0 4px 20px rgba(83,74,183,.35); transition: .2s;
+    }
+    .btn-sm-p:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(83,74,183,.55); }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .legal-hero {
+      padding: 140px 24px 60px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .legal-hero::before {
+      content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+      width: 700px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(20,184,166,.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px; border-radius: 40px;
+      background: rgba(20,184,166,.1); border: 1px solid rgba(20,184,166,.25);
+      font-size: .78rem; font-weight: 700; color: var(--teal); margin-bottom: 20px;
+    }
+    .legal-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 900;
+      letter-spacing: -.03em; margin-bottom: 14px; position: relative; z-index: 1;
+    }
+    .legal-hero p {
+      font-size: 1rem; color: var(--ink2); max-width: 560px;
+      margin: 0 auto; line-height: 1.72; position: relative; z-index: 1;
+    }
+    .update-date {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 20px; padding: 5px 14px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: .78rem; color: var(--ink3); position: relative; z-index: 1;
+    }
+
+    /* ── Privacy Summary Cards ───────────────────── */
+    .summary-wrap {
+      max-width: 1100px; margin: 0 auto 24px; padding: 0 24px;
+      position: relative; z-index: 1;
+    }
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .sum-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 22px 20px; transition: .25s;
+    }
+    .sum-card:hover { border-color: rgba(20,184,166,.28); transform: translateY(-3px); }
+    .sum-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .sum-title { font-size: .82rem; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .sum-desc { font-size: .76rem; color: var(--ink3); line-height: 1.6; }
+
+    /* ── TOC ─────────────────────────────────────── */
+    .toc-wrap {
+      max-width: 1100px; margin: 0 auto 24px; padding: 0 24px;
+      position: relative; z-index: 1;
+    }
+    .toc-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 28px 32px;
+    }
+    .toc-card h2 {
+      font-size: .75rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--ink3); margin-bottom: 16px;
+    }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .toc-list li a {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .875rem; color: var(--ink2); transition: .15s;
+    }
+    .toc-list li a:hover { color: var(--teal); }
+    .toc-num {
+      width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+      background: rgba(20,184,166,.1); border: 1px solid rgba(20,184,166,.22);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .68rem; font-weight: 800; color: var(--teal);
+    }
+
+    /* ── Main Content ─────────────────────────────── */
+    .legal-wrap {
+      max-width: 860px; margin: 0 auto 80px; padding: 0 24px;
+      position: relative; z-index: 1;
+    }
+    .legal-section {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-card); padding: 36px 40px; margin-bottom: 20px;
+      scroll-margin-top: 90px; transition: .25s;
+    }
+    .legal-section:hover { border-color: rgba(20,184,166,.2); }
+    .section-head {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .section-icon {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(20,184,166,.18), rgba(20,184,166,.06));
+      border: 1px solid rgba(20,184,166,.22);
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .section-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; }
+    .legal-section p {
+      font-size: .93rem; color: var(--ink2); line-height: 1.85; margin-bottom: 14px;
+    }
+    .legal-section p:last-child { margin-bottom: 0; }
+    .legal-section h3 { font-size: .97rem; font-weight: 800; color: var(--ink); margin: 22px 0 10px; }
+    .legal-section ul, .legal-section ol {
+      padding-right: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px;
+    }
+    .legal-section ul li, .legal-section ol li {
+      font-size: .9rem; color: var(--ink2); line-height: 1.75;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .legal-section ul li::before {
+      content: '◈'; color: var(--teal); flex-shrink: 0;
+      margin-top: 3px; font-size: .7rem;
+    }
+    .legal-section ol { counter-reset: item; }
+    .legal-section ol li { counter-increment: item; }
+    .legal-section ol li::before {
+      content: counter(item);
+      min-width: 22px; height: 22px; border-radius: 6px;
+      background: rgba(20,184,166,.08); border: 1px solid rgba(20,184,166,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .68rem; font-weight: 800; color: var(--teal); flex-shrink: 0;
+    }
+    .highlight-box {
+      background: rgba(20,184,166,.06); border: 1px solid rgba(20,184,166,.2);
+      border-right: 3px solid var(--teal); border-radius: 10px;
+      padding: 16px 20px; margin: 18px 0;
+    }
+    .highlight-box p { margin-bottom: 0; color: var(--ink); font-size: .88rem; }
+    .warn-box {
+      background: rgba(239,68,68,.06); border: 1px solid rgba(239,68,68,.18);
+      border-right: 3px solid #ef4444; border-radius: 10px;
+      padding: 16px 20px; margin: 18px 0;
+    }
+    .warn-box p { margin-bottom: 0; color: rgba(255,180,180,.9); font-size: .88rem; }
+
+    /* ── Data Table ───────────────────────────────── */
+    .data-table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    .data-table th {
+      background: rgba(20,184,166,.08); border: 1px solid rgba(20,184,166,.15);
+      padding: 12px 16px; font-size: .8rem; font-weight: 800; color: var(--teal);
+      text-align: right;
+    }
+    .data-table td {
+      border: 1px solid var(--border); padding: 12px 16px;
+      font-size: .84rem; color: var(--ink2); vertical-align: top; line-height: 1.6;
+    }
+    .data-table tr:hover td { background: rgba(255,255,255,.02); }
+
+    /* ── Cookie Banner Preview ───────────────────── */
+    .cookie-preview {
+      background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 24px; margin: 18px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .cookie-preview p { margin: 0; font-size: .82rem; color: var(--ink2); flex: 1; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cbtn {
+      padding: 7px 16px; border-radius: 8px; font-size: .78rem; font-weight: 700;
+      cursor: default; font-family: var(--font);
+    }
+    .cbtn.acc { background: var(--teal); color: #fff; }
+    .cbtn.rej {
+      background: transparent; color: var(--ink3);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Contact Card ─────────────────────────────── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(20,184,166,.09), rgba(83,74,183,.06));
+      border: 1px solid rgba(20,184,166,.25); border-radius: var(--r-card);
+      padding: 36px 40px; text-align: center; margin-bottom: 20px;
+    }
+    .contact-card h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+    .contact-card p { font-size: .9rem; color: var(--ink2); margin-bottom: 22px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 30px; border-radius: 40px; font-size: .9rem; font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), #0ea5e9);
+      box-shadow: 0 4px 20px rgba(20,184,166,.3); transition: .2s;
+    }
+    .contact-link:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(20,184,166,.5); }
+
+    /* ── Footer ───────────────────────────────────── */
+    #footer {
+      padding: 48px 24px 28px; background: var(--bg2);
+      border-top: 1px solid var(--border); position: relative; z-index: 1;
+    }
+    .ft-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .ft-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .ft-links a { font-size: .8rem; color: var(--ink3); transition: .15s; }
+    .ft-links a:hover { color: var(--teal); }
+    .ft-links a.active { color: var(--teal); font-weight: 700; }
+    .ft-bot {
+      max-width: 1100px; margin: 28px auto 0;
+      padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .ft-copy { font-size: .72rem; color: var(--ink3); }
+    .ft-legal-links { display: flex; gap: 16px; }
+    .ft-legal-links a { font-size: .72rem; color: var(--ink3); transition: .15s; }
+    .ft-legal-links a:hover { color: var(--ink); }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 640px) {
+      .legal-section { padding: 24px 20px; }
+      .toc-card { padding: 20px; }
+      .contact-card { padding: 28px 20px; }
+      .hdr-nav .btn-sm-g { display: none; }
+      .ft-inner { flex-direction: column; align-items: flex-start; }
+      .ft-bot { flex-direction: column; align-items: center; text-align: center; }
+      .data-table { font-size: .77rem; }
+      .data-table th, .data-table td { padding: 9px 10px; }
+    }
+  </style>
+  
+<style>
+.theme-ctl { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.theme-ctl button { width: 30px; height: 30px; margin: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: background .2s, color .2s; }
+.theme-ctl button svg { width: 16px; height: 16px; }
+.theme-ctl button:hover { color: var(--ink); transform: none; box-shadow: none; }
+.theme-ctl button.on { background: var(--acc); color: #fff; }
+.theme-fixed { position: fixed; top: 14px; inset-inline-end: 14px; z-index: 1000; }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F6FB; --bg2: #FFFFFF;
+  --surface: rgba(255,255,255,.78); --surface2: #EEF0FA;
+  --border: rgba(18,20,43,.12);
+  --ink: #12142B; --ink2: rgba(18,20,43,.74); --ink3: rgba(18,20,43,.60);
+  --acc2: #5B50D6; --teal: #0F766E;
+  --danger: #B91C1C; --success: #15803D;
+  --ok: #15803D; --bad: #B91C1C; --warn: #B45309;
+}
+:root[data-theme="light"] #hdr { background: rgba(245,246,251,.86); }
+:root[data-theme="light"] .logo-t { background-image: linear-gradient(135deg, #12142B 30%, #5B50D6 100%); }
+:root[data-theme="light"] body::before { opacity: .25; }
+:root[data-theme="light"] .warn-box p { color: #991B1B; }
+:root[data-theme="light"] .data-table tr:hover td { background: rgba(18,20,43,.03); }
+:root[data-theme="light"] .cookie-preview { background: rgba(18,20,43,.04); }
+:root[data-theme="light"] .alert,
+:root[data-theme="light"] .alert.error { color: #991B1B; }
+:root[data-theme="light"] .alert.success { color: #166534; }
+:root[data-theme="light"] .resolution-box { color: #166534; }
+:root[data-theme="light"] .rejection-box { color: #991B1B; }
+:root[data-theme="light"] select option { background-color: #FFFFFF; color: #12142B; }
+</style>
+
+<link rel="canonical" href="https://fnoax.com/privacy">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     HEADER
+════════════════════════════════════════════════ -->
+<header id="hdr">
+  <div class="hdr-in">
+    <a href="/" class="logo">
+      <div class="logo-m">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" aria-hidden="true" width="22"><g transform="translate(20,19)"><g transform="rotate(-18)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.85"/></g><g transform="rotate(42)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.7"/></g><g transform="rotate(102)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.55"/></g><circle cx="0" cy="0" r="6.2" fill="white"/><circle cx="-11.2" cy="7.2" r="3.3" fill="#D946EF"/><circle cx="15.2" cy="0.8" r="2.6" fill="white" opacity="0.9"/><circle cx="-6.4" cy="-12.1" r="2" fill="white" opacity="0.75"/></g></svg>
+      </div>
+      <span class="logo-t">Fnoax</span>
+    </a>
+    <div class="hdr-nav">
+      
+<div class="theme-ctl" role="group" aria-label="مظهر الموقع">
+  <button type="button" data-theme-mode="auto" onclick="setThemeMode('auto')" title="تلقائي حسب الجهاز" aria-label="تلقائي حسب الجهاز" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button type="button" data-theme-mode="light" onclick="setThemeMode('light')" title="وضع النهار" aria-label="وضع النهار" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button type="button" data-theme-mode="dark" onclick="setThemeMode('dark')" title="وضع الليل" aria-label="وضع الليل" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div>
+
+      
+        <a href="/auth" class="btn-sm-g">تسجيل الدخول</a>
+        <a href="/auth" class="btn-sm-p">سجل مجاناً</a>
+      
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section class="legal-hero">
+  <div class="hero-badge">🔒 حماية البيانات</div>
+  <h1>سياسة الخصوصية</h1>
+  <p>نلتزم في منصة Fnoax بحماية بيانات مستخدمينا بأعلى المعايير. تشرح هذه السياسة ما نجمعه ولماذا وكيف نحميه.</p>
+  <div class="update-date">📅 آخر تحديث: نوفمبر 2026</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SUMMARY CARDS
+════════════════════════════════════════════════ -->
+<div class="summary-wrap">
+  <div class="summary-grid">
+    <div class="sum-card">
+      <div class="sum-icon">🛡️</div>
+      <div class="sum-title">لا نبيع بياناتك</div>
+      <div class="sum-desc">بياناتك ملكك وحدك. لا نبيعها ولا نؤجّرها لأي طرف ثالث بأي شكل.</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">🔐</div>
+      <div class="sum-title">تشفير كامل</div>
+      <div class="sum-desc">جميع البيانات مشفرة أثناء النقل (TLS) وعند التخزين (AES-256).</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">⚙️</div>
+      <div class="sum-title">تحكم كامل</div>
+      <div class="sum-desc">يمكنك تعديل أو تصدير أو حذف بياناتك في أي وقت من إعدادات حسابك.</div>
+    </div>
+    <div class="sum-card">
+      <div class="sum-icon">🍪</div>
+      <div class="sum-title">ملفات تعريف شفافة</div>
+      <div class="sum-desc">نستخدم الكوكيز الضرورية فقط افتراضياً مع إمكانية ضبط تفضيلاتك.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TABLE OF CONTENTS
+════════════════════════════════════════════════ -->
+<div class="toc-wrap">
+  <div class="toc-card">
+    <h2>✦ محتويات السياسة</h2>
+    <ul class="toc-list">
+      <li><a href="#data-collected"><span class="toc-num">1</span>البيانات التي نجمعها</a></li>
+      <li><a href="#data-use"><span class="toc-num">2</span>كيف نستخدم بياناتك</a></li>
+      <li><a href="#trainee-data"><span class="toc-num">3</span>حماية بيانات المتدربين</a></li>
+      <li><a href="#instructor-data"><span class="toc-num">4</span>حماية بيانات المدربين وصناع المحتوى</a></li>
+      <li><a href="#data-sharing"><span class="toc-num">5</span>مشاركة البيانات مع أطراف ثالثة</a></li>
+      <li><a href="#cookies"><span class="toc-num">6</span>ملفات تعريف الارتباط (Cookies)</a></li>
+      <li><a href="#security"><span class="toc-num">7</span>أمان البيانات والتشفير</a></li>
+      <li><a href="#retention"><span class="toc-num">8</span>فترة الاحتفاظ بالبيانات</a></li>
+      <li><a href="#rights"><span class="toc-num">9</span>حقوق المستخدم في بياناته</a></li>
+      <li><a href="#children"><span class="toc-num">10</span>خصوصية الأطفال دون الثامنة عشر</a></li>
+      <li><a href="#updates"><span class="toc-num">11</span>تحديثات سياسة الخصوصية</a></li>
+      <li><a href="#contact-dpo"><span class="toc-num">12</span>التواصل مع مسؤول حماية البيانات</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════ -->
+<main class="legal-wrap">
+
+  <!-- 1 - البيانات التي نجمعها -->
+  <section class="legal-section" id="data-collected">
+    <div class="section-head">
+      <div class="section-icon">📊</div>
+      <h2 class="section-title">1. البيانات التي نجمعها</h2>
+    </div>
+    <p>نجمع البيانات اللازمة لتشغيل الخدمة وتحسينها وفق مبدأ الحد الأدنى من البيانات. فيما يلي تفصيل كامل لما نجمعه:</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>نوع البيانات</th>
+          <th>المعلومات المجموعة</th>
+          <th>مصدرها</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>بيانات الهوية</strong></td>
+          <td>الاسم الكامل، البريد الإلكتروني، اسم المستخدم</td>
+          <td>التسجيل المباشر</td>
+        </tr>
+        <tr>
+          <td><strong>بيانات الجهاز</strong></td>
+          <td>عنوان IP، نوع المتصفح، نظام التشغيل، دقة الشاشة</td>
+          <td>تلقائي عند الزيارة</td>
+        </tr>
+        <tr>
+          <td><strong>بيانات الاستخدام</strong></td>
+          <td>الصفحات المزارة، وقت الجلسة، النقرات، تقدم الدورات</td>
+          <td>تلقائي أثناء الاستخدام</td>
+        </tr>
+        <tr>
+          <td><strong>بيانات المالية</strong></td>
+          <td>سجل المدفوعات والفواتير (بدون أرقام بطاقات)</td>
+          <td>عمليات الشراء</td>
+        </tr>
+        <tr>
+          <td><strong>بيانات المحتوى</strong></td>
+          <td>المنتجات المُنشأة، الوصف، ملفات الرفع للمدربين</td>
+          <td>التحميل المباشر</td>
+        </tr>
+        <tr>
+          <td><strong>بيانات التواصل</strong></td>
+          <td>رسائل الدعم، التعليقات، التقييمات</td>
+          <td>التفاعل مع الدعم</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-box">
+      <p>✅ <strong>لا نجمع أبداً:</strong> أرقام بطاقات الائتمان (تُعالَج من بوابة دفع معتمدة)، كلمات المرور بنص صريح (مشفرة بـ bcrypt)، أو بيانات بيومترية من أي نوع.</p>
+    </div>
+  </section>
+
+  <!-- 2 - كيف نستخدم البيانات -->
+  <section class="legal-section" id="data-use">
+    <div class="section-head">
+      <div class="section-icon">⚙️</div>
+      <h2 class="section-title">2. كيف نستخدم بياناتك</h2>
+    </div>
+    <p>نستخدم البيانات المجموعة للأغراض التالية حصراً:</p>
+    <ul>
+      <li><strong>تشغيل الخدمة:</strong> تمكينك من تسجيل الدخول، الشراء، الوصول للمحتوى، وإدارة حسابك.</li>
+      <li><strong>معالجة المدفوعات:</strong> تمكين إتمام عمليات الشراء بعرض بيانات الدفع التي يحددها البائع واستقبال إيصال الإثبات ليراجعه.</li>
+      <li><strong>الإشعارات التشغيلية:</strong> تنبيهات الطلبات، تأكيدات الاشتراك، تحديثات أمنية.</li>
+      <li><strong>التحليلات والتحسين:</strong> فهم كيفية استخدام المنصة لتحسين تجربة المستخدم.</li>
+      <li><strong>الأمان والامتثال:</strong> اكتشاف الاحتيال، منع الانتهاكات، والالتزام بالمتطلبات القانونية.</li>
+      <li><strong>الدعم الفني:</strong> حل المشكلات والإجابة على استفساراتك.</li>
+    </ul>
+    <div class="warn-box">
+      <p>🚫 لا نستخدم بياناتك في: الإعلانات المستهدفة لأطراف خارجية، التنميط الديموغرافي التجاري، أو أي غرض لم يُذكر في هذه السياسة.</p>
+    </div>
+  </section>
+
+  <!-- 3 - حماية بيانات المتدربين -->
+  <section class="legal-section" id="trainee-data">
+    <div class="section-head">
+      <div class="section-icon">🎓</div>
+      <h2 class="section-title">3. حماية بيانات المتدربين</h2>
+    </div>
+    <p>نولي بيانات المتدربين أهمية قصوى باعتبارهم المستفيدين الأساسيين من المنصة. تشمل الحمايات الخاصة بهم:</p>
+
+    <h3>3.1 بيانات التعلم والتقدم</h3>
+    <p>يتم تخزين تقدمك في الدورات ودرجاتك وشهاداتك بشكل خاص وآمن. لا يمكن للمدرب الاطلاع على بيانات تعلمك التفصيلية (كالمقاطع التي توقف عندها) — يصل فقط إلى الإحصاءات المجمّعة (عدد المشتركين وإجمالي التقدم).</p>
+
+    <h3>3.2 بيانات الشراء</h3>
+    <p>تاريخ مشترياتك محمي ولا يُشارَك مع المدربين إلا الحد الأدنى اللازم (تأكيد الاشتراك). بياناتك المالية التفصيلية لا تُكشَف لأي طرف.</p>
+
+    <h3>3.3 التواصل بين المتدرب والمدرب</h3>
+    <p>عند التواصل مع مدرب عبر المنصة، تُحفظ رسائلك لضمان جودة الخدمة وحل النزاعات. لا تُستخدم هذه الرسائل في التسويق أو التحليلات.</p>
+  </section>
+
+  <!-- 4 - حماية بيانات المدربين -->
+  <section class="legal-section" id="instructor-data">
+    <div class="section-head">
+      <div class="section-icon">🎙️</div>
+      <h2 class="section-title">4. حماية بيانات المدربين وصناع المحتوى</h2>
+    </div>
+    <p>المدرب وصانع المحتوى يثقان بنا بمحتواهما ومعلوماتهما المالية، ونأخذ هذه المسؤولية بجدية بالغة:</p>
+
+    <h3>4.1 ملفات المحتوى</h3>
+    <p>تُخزَّن جميع الملفات التي ترفعها (PDF، فيديو، صوتيات) على خوادم محمية بتشفير عند الراحة. لا يمكن الوصول إليها إلا من خلال روابط مؤقتة آمنة تنتهي صلاحيتها تلقائياً.</p>
+
+    <h3>4.2 البيانات المالية والأرباح</h3>
+    <p>سجلات أرباحك ومعلومات حسابك البنكي أو PayPal مشفرة ومحمية بعزل كامل عن بقية بيانات المنصة. فريق الدعم لا يمكنه الاطلاع على تفاصيل حسابك المصرفي.</p>
+
+    <h3>4.3 إحصاءات وتحليلات المتجر</h3>
+    <p>إحصاءات متجرك (الزيارات، المبيعات، نسب التحويل) خاصة بك حصراً ولا تُشارَك مع مدربين آخرين أو تُستخدَم في تقارير المنافسة.</p>
+  </section>
+
+  <!-- 5 - مشاركة البيانات -->
+  <section class="legal-section" id="data-sharing">
+    <div class="section-head">
+      <div class="section-icon">🤝</div>
+      <h2 class="section-title">5. مشاركة البيانات مع أطراف ثالثة</h2>
+    </div>
+    <div class="highlight-box">
+      <p>📌 مبدؤنا الأساسي: <strong>لا نبيع بياناتك</strong>. نشارك البيانات مع أطراف ثالثة في الحالات المحدودة التالية فقط.</p>
+    </div>
+    <ul>
+      <li>
+        <strong>مزودو الخدمات التقنية:</strong> نستخدم مزودين لتقديم خدمات البنية التحتية (استضافة، CDN، بريد إلكتروني) ملتزمين بعقود معالجة بيانات صارمة.
+      </li>
+      <li>
+        <strong>بوابات الدفع:</strong> نشارك بيانات المعاملات الضرورية مع PayPal وبوابات الدفع المعتمدة لإتمام العمليات.
+      </li>
+      <li>
+        <strong>الامتثال القانوني:</strong> نكشف البيانات فقط حين يُلزمنا قانون نافذ أو أمر قضائي، مع إخطارك متى أمكن.
+      </li>
+      <li>
+        <strong>نقل الأعمال:</strong> في حال الاندماج أو الاستحواذ، تُنقل البيانات للجهة الخلف مع ضمان استمرار نفس مستوى الحماية.
+      </li>
+    </ul>
+    <p>جميع الأطراف الثالثة التي نشارك معها البيانات ملزمة بسياسات حماية بيانات معتمدة ومتوافقة مع اللوائح الدولية.</p>
+  </section>
+
+  <!-- 6 - الكوكيز -->
+  <section class="legal-section" id="cookies">
+    <div class="section-head">
+      <div class="section-icon">🍪</div>
+      <h2 class="section-title">6. ملفات تعريف الارتباط (Cookies)</h2>
+    </div>
+    <p>نستخدم ملفات تعريف الارتباط لتشغيل الخدمة وتحسين تجربتك. إليك تصنيفاً شاملاً:</p>
+
+    <h3>6.1 الكوكيز الضرورية (دائماً نشطة)</h3>
+    <ul>
+      <li><strong>session_token:</strong> يحفظ جلسة تسجيل الدخول لمدة تصل إلى 30 يوماً.</li>
+      <li><strong>csrf_token:</strong> يحمي من هجمات CSRF ويُجدَّد مع كل جلسة.</li>
+      <li><strong>theme:</strong> يحفظ تفضيلك للوضع الفاتح أو الداكن.</li>
+    </ul>
+
+    <h3>6.2 كوكيز الأداء (اختيارية)</h3>
+    <ul>
+      <li><strong>_fnoax_analytics:</strong> يتتبع الصفحات المزارة ومدة الجلسة لتحسين تجربة المستخدم — بدون تحديد الهوية.</li>
+      <li><strong>_fnoax_perf:</strong> يقيس سرعة تحميل الصفحات لاكتشاف مشاكل الأداء.</li>
+    </ul>
+
+    <h3>6.3 مثال على إشعار الكوكيز</h3>
+    <div class="cookie-preview">
+      <p>🍪 نستخدم ملفات تعريف الارتباط الضرورية لتشغيل المنصة، وملفات اختيارية لتحسين تجربتك. يمكنك إدارة تفضيلاتك في أي وقت.</p>
+      <div class="cookie-btns">
+        <span class="cbtn acc">قبول الكل</span>
+        <span class="cbtn rej">الضرورية فقط</span>
+      </div>
+    </div>
+
+    <h3>6.4 كيفية إدارة الكوكيز</h3>
+    <p>يمكنك التحكم في الكوكيز من إعدادات متصفحك. ملاحظة: تعطيل الكوكيز الضرورية سيؤثر على قدرتك على تسجيل الدخول واستخدام الخدمة.</p>
+  </section>
+
+  <!-- 7 - الأمان -->
+  <section class="legal-section" id="security">
+    <div class="section-head">
+      <div class="section-icon">🔒</div>
+      <h2 class="section-title">7. أمان البيانات والتشفير</h2>
+    </div>
+    <p>نطبق معايير أمان متعددة الطبقات لحماية بياناتك:</p>
+    <ul>
+      <li><strong>نقل البيانات:</strong> TLS 1.3 لتشفير جميع الاتصالات بين متصفحك وخوادمنا.</li>
+      <li><strong>تخزين البيانات:</strong> تشفير AES-256 لقواعد البيانات والملفات المرفوعة.</li>
+      <li><strong>كلمات المرور:</strong> تجزئة bcrypt مع salt عشوائي — لا نعرف كلمة مرورك.</li>
+      <li><strong>جلسات تسجيل الدخول:</strong> توكنات عشوائية مشفرة قابلة للإلغاء الفوري.</li>
+      <li><strong>الحماية من الهجمات:</strong> Rate limiting، CSRF protection، وجدار حماية تطبيقي (WAF).</li>
+      <li><strong>مراجعات الأمان:</strong> اختبارات اختراق دورية وتحديثات أمنية منتظمة.</li>
+    </ul>
+    <div class="highlight-box">
+      <p>🚨 في حال اكتشاف أي اختراق يؤثر على بياناتك، سنُخطرك خلال 72 ساعة من الاكتشاف وفقاً لأفضل الممارسات الدولية.</p>
+    </div>
+  </section>
+
+  <!-- 8 - فترة الاحتفاظ -->
+  <section class="legal-section" id="retention">
+    <div class="section-head">
+      <div class="section-icon">📅</div>
+      <h2 class="section-title">8. فترة الاحتفاظ بالبيانات</h2>
+    </div>
+    <ul>
+      <li><strong>بيانات الحساب النشط:</strong> طوال فترة نشاط حسابك.</li>
+      <li><strong>سجلات المعاملات المالية:</strong> 7 سنوات للامتثال للمتطلبات المحاسبية.</li>
+      <li><strong>سجلات الأمان والوصول:</strong> 90 يوماً ثم حذف تلقائي.</li>
+      <li><strong>بيانات الحساب المحذوف:</strong> 90 يوماً احتياطياً ثم حذف نهائي كامل.</li>
+      <li><strong>ملفات المحتوى المرفوعة:</strong> حتى حذفها يدوياً من طرف المدرب أو بعد إغلاق الحساب بـ 30 يوماً.</li>
+    </ul>
+  </section>
+
+  <!-- 9 - حقوق المستخدم -->
+  <section class="legal-section" id="rights">
+    <div class="section-head">
+      <div class="section-icon">⚖️</div>
+      <h2 class="section-title">9. حقوق المستخدم في بياناته</h2>
+    </div>
+    <p>تمتلك حقوقاً كاملة على بياناتك الشخصية يمكنك ممارستها في أي وقت:</p>
+    <ol>
+      <li><strong>حق الاطلاع:</strong> طلب نسخة من جميع بياناتك المخزنة لدينا.</li>
+      <li><strong>حق التصحيح:</strong> تعديل أي بيانات غير دقيقة أو ناقصة في إعدادات حسابك مباشرةً.</li>
+      <li><strong>حق الحذف:</strong> طلب حذف بياناتك ("الحق في النسيان") — باستثناء ما يُلزمنا القانون بالاحتفاظ به.</li>
+      <li><strong>حق تقييد المعالجة:</strong> طلب تقييد استخدام بياناتك لأغراض محددة.</li>
+      <li><strong>حق النقل:</strong> تصدير بياناتك بصيغة JSON أو CSV من إعدادات حسابك.</li>
+      <li><strong>حق الاعتراض:</strong> الاعتراض على أي معالجة لا تقوم على أساس قانوني مشروع.</li>
+    </ol>
+    <p>لممارسة أي من هذه الحقوق، تواصل معنا عبر البريد الإلكتروني أدناه أو من خلال إعدادات حسابك مباشرةً. نستجيب لجميع الطلبات خلال 30 يوماً.</p>
+  </section>
+
+  <!-- 10 - خصوصية الأطفال -->
+  <section class="legal-section" id="children">
+    <div class="section-head">
+      <div class="section-icon">👶</div>
+      <h2 class="section-title">10. خصوصية الأطفال دون الثامنة عشر</h2>
+    </div>
+    <div class="warn-box">
+      <p>⚠️ منصة Fnoax غير موجهة للأطفال دون 18 عاماً ولا تجمع بياناتهم بوعي. إذا اكتشفنا أن قاصراً سجّل حساباً، سنحذفه فوراً مع جميع بياناته.</p>
+    </div>
+    <p>إذا كنت وليّ أمر وتعتقد أن طفلك قدّم بيانات لمنصتنا، يرجى التواصل معنا فوراً وسنتخذ الإجراءات اللازمة خلال 48 ساعة.</p>
+  </section>
+
+  <!-- 11 - التحديثات -->
+  <section class="legal-section" id="updates">
+    <div class="section-head">
+      <div class="section-icon">🔄</div>
+      <h2 class="section-title">11. تحديثات سياسة الخصوصية</h2>
+    </div>
+    <p>قد نُحدِّث هذه السياسة دورياً لمواكبة تغييرات الخدمة أو المتطلبات القانونية. عند إجراء تغييرات جوهرية:</p>
+    <ul>
+      <li>سنُخطرك بإشعار واضح داخل المنصة لمدة 14 يوماً على الأقل قبل التطبيق.</li>
+      <li>سنرسل بريداً إلكترونياً يشرح التغييرات الرئيسية بلغة واضحة.</li>
+      <li>تاريخ "آخر تحديث" أعلى هذه الصفحة يعكس آخر مراجعة رسمية.</li>
+    </ul>
+    <p>استمرارك في استخدام المنصة بعد نفاذ التحديثات يُعدّ قبولاً ضمنياً لها. يحق لك دائماً حذف حسابك إن لم تقبل التغييرات.</p>
+  </section>
+
+  <!-- 12 - مسؤول حماية البيانات -->
+  <section class="legal-section" id="contact-dpo">
+    <div class="section-head">
+      <div class="section-icon">📮</div>
+      <h2 class="section-title">12. التواصل مع مسؤول حماية البيانات</h2>
+    </div>
+    <p>عيّنت منصة Fnoax مسؤولاً لحماية البيانات (DPO) للإشراف على الامتثال لسياسات الخصوصية وضمان احترام حقوق المستخدمين.</p>
+    <ul>
+      <li><strong>البريد الإلكتروني:</strong> <a href="mailto:fnoax.auth@gmail.com" style="color:var(--teal);">fnoax.auth@gmail.com</a></li>
+      <li><strong>وقت الاستجابة المضمون:</strong> خلال 30 يوم عمل لجميع الاستفسارات.</li>
+      <li><strong>اللغات المدعومة:</strong> العربية والإنجليزية.</li>
+    </ul>
+  </section>
+
+  <!-- Contact Card -->
+  <div class="contact-card">
+    <h2>حقوقك محورنا الأول</h2>
+    <p>أسئلة عن خصوصيتك أو طلب حذف البيانات أو أي استفسار آخر؟ فريقنا جاهز.</p>
+    <a href="mailto:fnoax.auth@gmail.com" class="contact-link">
+      🔒 تواصل مع مسؤول الخصوصية
+    </a>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="ft-inner">
+    <div class="ft-links">
+      <a href="/">الرئيسية</a>
+      <a href="/terms">الشروط والأحكام</a>
+      <a href="/privacy" class="active">سياسة الخصوصية</a>
+      <a href="/support">الدعم الفني</a>
+      <a href="/auth">تسجيل الدخول</a>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p class="ft-copy">© 2026 Fnoax. جميع الحقوق محفوظة.</p>
+    <div class="ft-legal-links">
+      <a href="/terms">الشروط</a>
+      <a href="/privacy">الخصوصية</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

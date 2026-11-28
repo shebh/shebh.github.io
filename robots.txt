@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /static/screenshots/
+Disallow: /app/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /onboarding/
+Disallow: /webhook/
+Disallow: /uploads/
+Disallow: /static/
+Disallow: /og/
+
+Sitemap: https://fnoax.com/sitemap.xml

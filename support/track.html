@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#534AB7">
+  <title>تتبّع تذكرة الدعم — Fnoax</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <script>window.__FOLLOW_DEVICE = true;</script>
+  
+<script>
+(function () {
+  var FOLLOW_DEVICE = window.__FOLLOW_DEVICE !== false;
+  var d = document.documentElement, mq = null;
+  try { mq = window.matchMedia('(prefers-color-scheme:dark)'); } catch (e) {}
+  function sys() { return FOLLOW_DEVICE && mq ? (mq.matches ? 'dark' : 'light') : 'dark'; }
+  function gm() { try { return localStorage.getItem('fc-theme-mode') || 'auto'; } catch (e) { return 'auto'; } }
+  function resolve() {
+    var m = gm(), s = sys();
+    if (m === 'auto') return s;
+    try { return localStorage.getItem('fc-theme') || localStorage.getItem('theme') || s; } catch (e) { return s; }
+  }
+  function upd(m) {
+    var b = document.querySelectorAll('[data-theme-mode]');
+    for (var i = 0; i < b.length; i++) {
+      var on = b[i].getAttribute('data-theme-mode') === m;
+      b[i].classList.toggle('on', on);
+      b[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  d.setAttribute('data-theme', resolve());
+  window.setThemeMode = function (m) {
+    try { localStorage.setItem('fc-theme-mode', m); } catch (e) {}
+    var t = m === 'auto' ? sys() : m;
+    d.setAttribute('data-theme', t);
+    try { localStorage.setItem('fc-theme', t); } catch (e) {}
+    upd(m);
+  };
+  if (mq && mq.addEventListener) mq.addEventListener('change', function () { if (gm() === 'auto') d.setAttribute('data-theme', sys()); });
+  document.addEventListener('DOMContentLoaded', function () { upd(gm()); });
+})();
+</script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #030508; --surface: rgba(255,255,255,.04); --surface2: rgba(255,255,255,.07);
+      --border: rgba(255,255,255,.09); --ink: #eef4ff; --ink2: rgba(238,244,255,.65);
+      --ink3: rgba(238,244,255,.38); --acc: #534AB7; --acc2: #7B6EF6;
+      --font: 'Tajawal', system-ui, sans-serif; --r-card: 16px; --danger: #f87171;
+    }
+    body { font-family: var(--font); background: var(--bg); color: var(--ink); direction: rtl; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    a { text-decoration: none; color: var(--acc2); }
+    .card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-card); padding: 34px; text-align: center; }
+    .icon { font-size: 2.4rem; margin-bottom: 14px; }
+    h1 { font-size: 1.4rem; font-weight: 900; margin-bottom: 8px; }
+    p.lead { color: var(--ink2); font-size: .87rem; margin-bottom: 26px; line-height: 1.7; }
+    .field { text-align: right; margin-bottom: 16px; }
+    label { display: block; font-size: .8rem; font-weight: 700; color: var(--ink2); margin-bottom: 7px; }
+    input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; color: var(--ink); font-family: var(--font); font-size: .9rem; }
+    input:focus { outline: none; border-color: var(--acc2); }
+    button { width: 100%; margin-top: 8px; padding: 14px; border: none; border-radius: 12px; cursor: pointer; font-family: var(--font); font-size: .92rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--acc), var(--acc2)); box-shadow: 0 8px 26px rgba(83,74,183,.35); }
+    .alert { display: none; background: rgba(248,113,113,.1); border: 1px solid rgba(248,113,113,.3); color: #fca5a5; border-radius: 10px; padding: 12px; font-size: .82rem; margin-bottom: 16px; text-align: right; }
+    .back { display: block; margin-top: 20px; font-size: .82rem; color: var(--ink3); }
+    .back a { font-weight: 700; }
+    .dash-back { position: fixed; top: 20px; right: 20px; font-size: .82rem; font-weight: 700; color: var(--acc2); display: flex; align-items: center; gap: 6px; }
+  </style>
+  
+<style>
+.theme-ctl { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.theme-ctl button { width: 30px; height: 30px; margin: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; transition: background .2s, color .2s; }
+.theme-ctl button svg { width: 16px; height: 16px; }
+.theme-ctl button:hover { color: var(--ink); transform: none; box-shadow: none; }
+.theme-ctl button.on { background: var(--acc); color: #fff; }
+.theme-fixed { position: fixed; top: 14px; inset-inline-end: 14px; z-index: 1000; }
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F5F6FB; --bg2: #FFFFFF;
+  --surface: rgba(255,255,255,.78); --surface2: #EEF0FA;
+  --border: rgba(18,20,43,.12);
+  --ink: #12142B; --ink2: rgba(18,20,43,.74); --ink3: rgba(18,20,43,.60);
+  --acc2: #5B50D6; --teal: #0F766E;
+  --danger: #B91C1C; --success: #15803D;
+  --ok: #15803D; --bad: #B91C1C; --warn: #B45309;
+}
+:root[data-theme="light"] #hdr { background: rgba(245,246,251,.86); }
+:root[data-theme="light"] .logo-t { background-image: linear-gradient(135deg, #12142B 30%, #5B50D6 100%); }
+:root[data-theme="light"] body::before { opacity: .25; }
+:root[data-theme="light"] .warn-box p { color: #991B1B; }
+:root[data-theme="light"] .data-table tr:hover td { background: rgba(18,20,43,.03); }
+:root[data-theme="light"] .cookie-preview { background: rgba(18,20,43,.04); }
+:root[data-theme="light"] .alert,
+:root[data-theme="light"] .alert.error { color: #991B1B; }
+:root[data-theme="light"] .alert.success { color: #166534; }
+:root[data-theme="light"] .resolution-box { color: #166534; }
+:root[data-theme="light"] .rejection-box { color: #991B1B; }
+:root[data-theme="light"] select option { background-color: #FFFFFF; color: #12142B; }
+</style>
+
+<meta name="robots" content="noindex">
+</head>
+<body>
+  <div class="theme-fixed">
+<div class="theme-ctl" role="group" aria-label="مظهر الموقع">
+  <button type="button" data-theme-mode="auto" onclick="setThemeMode('auto')" title="تلقائي حسب الجهاز" aria-label="تلقائي حسب الجهاز" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  <button type="button" data-theme-mode="light" onclick="setThemeMode('light')" title="وضع النهار" aria-label="وضع النهار" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button type="button" data-theme-mode="dark" onclick="setThemeMode('dark')" title="وضع الليل" aria-label="وضع الليل" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div>
+</div>
+  
+  <div class="card">
+    <div class="icon">🔎</div>
+    <h1>تتبّع تذكرتك</h1>
+    <p class="lead">أدخل رقم التذكرة والبريد الإلكتروني المستخدم عند فتحها.</p>
+
+    <div id="alertBox" class="alert"></div>
+
+    <div id="fnx-support-info" style="padding:20px;border:1px solid currentColor;border-radius:12px;text-align:center;line-height:2"><p>متابعة التذاكر متوقفة مؤقتًا في هذه النسخة.</p><p>راسلنا على: <a href="mailto:fnoax.auth@gmail.com" style="color:inherit;text-decoration:underline">fnoax.auth@gmail.com</a></p></div>
+
+    <p class="back">لا تملك تذكرة بعد؟ <a href="/support">افتح تذكرة جديدة</a></p>
+  </div>
+
+  
+</body>
+</html>

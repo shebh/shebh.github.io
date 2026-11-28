@@ -1,0 +1,404 @@
+/* ============================================================
+   variables.css — Fnoax Design System v1.0
+   Concept: The Nucleus (النواة) — Premium SaaS Purple
+
+   📍 المسار المقترح: public/css/variables.css
+
+   📌 طريقة التضمين في EJS:
+      <link rel="stylesheet" href="/static/css/variables.css">
+      أضف هذا السطر في <head> لكل ملف EJS يريد استخدام هذه المتغيرات.
+
+   🔄 علاقته بالمتغيرات الحالية في template:
+      هذا الملف يحل محل كتلة :root { ... } الموجودة في كل ملف EJS.
+      بعد إضافته، احذف أو اختصر المتغيرات المكررة داخل <style> في EJS.
+
+   🌐 Google Fonts المطلوبة (أضفها قبل هذا الملف):
+      <link href="https://fonts.googleapis.com/css2?
+        family=Geist:wght@400;500;600;700;800&
+        family=Geist+Mono:wght@400;500&
+        family=Tajawal:wght@400;500;700;800;900&
+        family=Cairo:wght@400;500;600;700;800;900
+        &display=swap" rel="stylesheet">
+   ============================================================ */
+
+/* ════════════════════════════════════════════════════════════
+   [١] LIGHT MODE — الوضع الفاتح (الافتراضي)
+   ════════════════════════════════════════════════════════════ */
+:root {
+
+  /* ── Typography ─────────────────────────────────────────── */
+  --font:         'Tajawal', 'Cairo', system-ui, sans-serif;
+  --font-latin:   'Geist', 'DM Sans', system-ui, sans-serif;
+  --mono:         'Geist Mono', 'JetBrains Mono', monospace;
+  --font-display: 'Geist', sans-serif;        /* wordmark + display */
+
+  /* ── Primary Brand — Nucleus Purple ─────────────────────── */
+  --brand-50:     #f3f1ff;
+  --brand-100:    #e9e6ff;
+  --brand-200:    #d5d0ff;
+  --brand-300:    #b8afff;
+  --brand-400:    #9585fd;
+  --brand-500:    #7B6EF6;    /* Primary Light */
+  --brand-600:    #534AB7;    /* Brand Core ★ */
+  --brand-700:    #3C3489;    /* Deep / Pressed */
+  --brand-800:    #2d2566;
+  --brand-900:    #1e1845;
+  --brand-950:    #120f2e;
+
+  /* ── Accent — Secondary Fuchsia ─────────────────────────── */
+  --acc2:         #D946EF;    /* Secondary accent */
+  --acc2-d:       #c026d3;
+
+  /* ── Teal — Success / Secondary ─────────────────────────── */
+  --teal:         #14B8A6;
+  --teal-lt:      #ccfbf1;
+
+  /* ── Semantic Shortcuts (متوافقة مع الكود الحالي) ─────────
+     لا تُكسر أي CSS قديم — نفس أسماء المتغيرات تماماً         */
+  --acc:          #534AB7;    /* ← كان #6366f1 — تحديث Fnoax */
+  --acc-d:        #3C3489;    /* ← كان #4f46e5 */
+  --acc-lt:       #e9e6ff;    /* ← كان #eef2ff */
+  --acc-rgb:      83, 74, 183; /* للاستخدام في rgba(var(--acc-rgb), .3) */
+  --sc-brand:     #534AB7;    /* ← storefront brand color */
+
+  /* ── Backgrounds ─────────────────────────────────────────── */
+  --bg:           #f4f4f6;
+  --bg2:          #ededf3;
+  --surface:      #ffffff;
+  --surface2:     #f9f9fb;
+  --surface3:     #f3f3f7;    /* جديد: مستوى ثالث */
+
+  /* ── Borders ─────────────────────────────────────────────── */
+  --border:       #e5e5ea;
+  --border2:      #d4d4d9;    /* border أقوى */
+  --border-f:     #534AB7;    /* border focus */
+
+  /* ── Text / Ink ──────────────────────────────────────────── */
+  --ink:          #09090b;
+  --ink2:         #52525b;
+  --ink3:         #a1a1aa;
+
+  /* ── Semantic Colors ─────────────────────────────────────── */
+  --red:          #ef4444;
+  --red-lt:       #fee2e2;
+  --green:        #22c55e;
+  --green-lt:     #dcfce7;
+  --amber:        #f59e0b;
+  --amber-lt:     #fef3c7;
+  --blue:         #3b82f6;
+  --blue-lt:      #dbeafe;
+
+  /* ── Layout Dimensions ───────────────────────────────────── */
+  --sidebar-w:    240px;
+  --topbar-h:     60px;
+  --bn-height:    68px;       /* bottom nav mobile */
+  --safe-bottom:  env(safe-area-inset-bottom, 0px);
+
+  /* ── Shadows ─────────────────────────────────────────────── */
+  --shadow:       0 1px 3px rgba(0,0,0,.08), 0 8px 32px rgba(0,0,0,.06);
+  --shadow-md:    0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:    0 8px 40px rgba(0,0,0,.14);
+  --glow-primary: 0 0 20px rgba(83,74,183,.4), 0 0 60px rgba(83,74,183,.15);
+  --glow-sm:      0 0 12px rgba(83,74,183,.35);
+
+  /* ── Glassmorphism Tokens (Light Mode) ───────────────────── */
+  --glass:        rgba(255,255,255,.72);
+  --glass2:       rgba(255,255,255,.50);
+  --glass-bg:     rgba(255,255,255,.72);
+  --glass-border: rgba(0,0,0,.08);
+  --glass-blur:   blur(20px) saturate(1.8);
+
+  /* ── Mobile Chrome Glass (هيدر + Bottom Nav) ────────────── */
+  --chrome-bg-light:          rgba(255,255,255,.88);
+  --chrome-border-light:      rgba(0,0,0,.08);
+  --chrome-shadow-light-top:  0 1px 14px rgba(0,0,0,.06);
+  --chrome-shadow-light-bottom: 0 -4px 24px rgba(0,0,0,.07);
+  --chrome-blur:              blur(22px) saturate(1.8);
+
+  /* ── FAB (Floating Action Button) ───────────────────────── */
+  --fab-bg:       rgba(255,255,255,.82);
+  --fab-border:   rgba(0,0,0,.1);
+  --fab-shadow:   0 8px 32px rgba(0,0,0,.14);
+
+  /* ══ Unified Button System — نفس الـ tokens الحالية ════════ */
+  --btn-h:        38px;
+  --btn-h-lg:     46px;
+  --btn-r:        50px;               /* rounded-full */
+  --btn-r-md:     12px;               /* rounded-xl */
+  --btn-px:       18px;
+  --btn-px-lg:    24px;
+  --btn-font:     .8375rem;
+  --btn-font-lg:  .925rem;
+
+  /* Primary Button — Fnoax Nucleus */
+  --btn-primary-bg:          var(--acc);
+  --btn-primary-bg-hover:    var(--acc-d);
+  --btn-primary-glow:        rgba(83,74,183,.32);
+  --btn-primary-gradient:    linear-gradient(135deg, #534AB7 0%, #7B6EF6 100%);
+
+  /* Ghost Button */
+  --btn-ghost-bg:            var(--surface);
+  --btn-ghost-border:        var(--border);
+  --btn-ghost-color:         var(--ink2);
+
+  /* Danger Button */
+  --btn-danger-bg:           rgba(239,68,68,.1);
+  --btn-danger-border:       rgba(239,68,68,.22);
+  --btn-danger-color:        #dc2626;
+
+  /* ── Gradients ───────────────────────────────────────────── */
+  --hero-bg:      linear-gradient(145deg, #0f0722 0%, #1a0d3a 40%, #0c1445 100%);
+  --nucleus-grad: linear-gradient(135deg, #534AB7 0%, #7B6EF6 50%, #8B5CF6 100%);
+  --sidebar-grad: linear-gradient(180deg, rgba(9,4,26,.97) 0%, rgba(20,8,46,.97) 100%);
+  --avatar-ring:  linear-gradient(135deg, #534AB7, #7B6EF6, #D946EF);
+
+  /* ── Transitions ─────────────────────────────────────────── */
+  --transition:       all .2s cubic-bezier(.4,0,.2,1);
+  --transition-fast:  all .15s cubic-bezier(.4,0,.2,1);
+  --transition-slow:  all .3s cubic-bezier(.4,0,.2,1);
+  --spring:           cubic-bezier(.4,0,.2,1);
+
+  /* ── Border Radius ───────────────────────────────────────── */
+  --r-btn:    50px;
+  --r-card:   16px;
+  --r-modal:  20px;
+  --r-badge:  6px;
+  --r-input:  10px;
+  --r-chip:   20px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٢] DARK MODE — الوضع الداكن
+   يُفعَّل عبر:  document.documentElement.setAttribute('data-theme','dark')
+   ════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+
+  /* ── Backgrounds — Fnoax Dark Scale ─────────────────────── */
+  --bg:           #0F172A;    /* ← Deep Navy (requested) */
+  --bg2:          #0c0c10;
+  --surface:      #18181f;    /* Cards */
+  --surface2:     #101015;    /* Sub-surface */
+  --surface3:     #1e1e28;    /* Elevated cards */
+
+  /* ── Borders Dark ────────────────────────────────────────── */
+  --border:       #2a2a35;
+  --border2:      #383842;
+  --border-f:     #7B6EF6;    /* focus ring داكن */
+
+  /* ── Ink Dark ────────────────────────────────────────────── */
+  --ink:          #f5f5f7;
+  --ink2:         #9898a8;
+  --ink3:         #52525b;
+
+  /* ── Accent — يظل نفسه في الداكن ───────────────────────── */
+  --acc:          #7B6EF6;    /* أفتح قليلاً للداكن */
+  --acc-d:        #534AB7;
+  --acc-lt:       #1a1840;
+
+  /* ── Glassmorphism Dark ──────────────────────────────────── */
+  --glass:        rgba(255,255,255,.05);
+  --glass2:       rgba(255,255,255,.03);
+  --glass-bg:     rgba(255,255,255,.04);
+  --glass-border: rgba(255,255,255,.09);
+
+  /* ── Mobile Chrome Dark ──────────────────────────────────── */
+  --chrome-bg-light:            rgba(14,14,20,.92);
+  --chrome-border-light:        rgba(255,255,255,.08);
+  --chrome-shadow-light-top:    0 1px 14px rgba(0,0,0,.4);
+  --chrome-shadow-light-bottom: 0 -4px 24px rgba(0,0,0,.5);
+
+  /* ── FAB Dark ────────────────────────────────────────────── */
+  --fab-bg:       rgba(30,30,38,.88);
+  --fab-border:   rgba(255,255,255,.12);
+  --fab-shadow:   0 8px 32px rgba(0,0,0,.5);
+
+  /* ── Buttons Ghost Dark ──────────────────────────────────── */
+  --btn-ghost-bg:     rgba(255,255,255,.05);
+  --btn-ghost-border: rgba(255,255,255,.1);
+  --btn-ghost-color:  var(--ink2);
+
+  /* ── Glow يُحسَّن في الداكن ──────────────────────────────── */
+  --glow-primary: 0 0 28px rgba(123,110,246,.5), 0 0 80px rgba(123,110,246,.2);
+  --glow-sm:      0 0 16px rgba(123,110,246,.45);
+  --btn-primary-glow: rgba(123,110,246,.4);
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٣] GLASSMORPHISM UTILITY CLASSES
+   استخدم: class="glass-card"  أو  class="glass-surface"
+   ════════════════════════════════════════════════════════════ */
+.glass-card {
+  background:     var(--glass-bg);
+  border:         1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-radius:  var(--r-card);
+  box-shadow:     var(--shadow);
+}
+
+.glass-surface {
+  background:     var(--glass);
+  border:         1px solid var(--glass-border);
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+
+.glass-overlay {
+  background:     rgba(15,23,42,.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٤] NUCLEUS GLOW UTILITY CLASSES
+   ════════════════════════════════════════════════════════════ */
+.glow-primary {
+  box-shadow: var(--glow-primary);
+}
+
+.glow-sm {
+  box-shadow: var(--glow-sm);
+}
+
+/* Nucleus pulse — للعناصر الحية (SSE indicator, etc.) */
+.nucleus-pulse {
+  animation: nucleus-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes nucleus-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: .65; transform: scale(.94); }
+}
+
+/* Node float — لنقاط التوصيل في الـ nucleus concept */
+.node-float {
+  animation: node-float 3s ease-in-out infinite;
+}
+
+@keyframes node-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٥] GRADIENT UTILITY CLASSES
+   ════════════════════════════════════════════════════════════ */
+.bg-nucleus {
+  background: var(--nucleus-grad);
+}
+
+.bg-hero-dark {
+  background: var(--hero-bg);
+}
+
+.bg-sidebar {
+  background: var(--sidebar-grad);
+}
+
+.text-gradient-nucleus {
+  background:          var(--nucleus-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip:     text;
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٦] NUCLEUS SSE INDICATOR
+   مكوّن بصري يعكس فكرة "النقاط الحية" في الـ nucleus logo
+   استخدامه: <span class="sse-dot"></span>
+   ════════════════════════════════════════════════════════════ */
+.sse-dot {
+  display:       inline-block;
+  width:         8px;
+  height:        8px;
+  border-radius: 50%;
+  background:    var(--acc);
+  box-shadow:    0 0 0 0 rgba(83,74,183,.4);
+  animation:     sse-ping 1.8s cubic-bezier(.4,0,.6,1) infinite;
+}
+
+.sse-dot.connected {
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(34,197,94,.4);
+  animation:  sse-ping-green 1.8s cubic-bezier(.4,0,.6,1) infinite;
+}
+
+.sse-dot.disconnected {
+  background: var(--red);
+  animation:  none;
+}
+
+@keyframes sse-ping {
+  0%   { box-shadow: 0 0 0 0   rgba(83,74,183,.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(83,74,183,.0); }
+  100% { box-shadow: 0 0 0 0   rgba(83,74,183,.0); }
+}
+
+@keyframes sse-ping-green {
+  0%   { box-shadow: 0 0 0 0   rgba(34,197,94,.5); }
+  70%  { box-shadow: 0 0 0 8px rgba(34,197,94,.0); }
+  100% { box-shadow: 0 0 0 0   rgba(34,197,94,.0); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٧] BASE RESETS (اختياري — يمكن حذفه إذا كان موجوداً في EJS)
+   ════════════════════════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin:     0;
+  padding:    0;
+}
+
+html, body {
+  height:    100%;
+  direction: rtl;
+}
+
+body {
+  font-family: var(--font);
+  background:  var(--bg);
+  color:       var(--ink);
+  font-size:   14px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٨] SCROLLBAR — Fnoax Brand
+   ════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width:  5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background:    rgba(83,74,183,.35);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(83,74,183,.6);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(123,110,246,.3);
+}
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(123,110,246,.55);
+}
+
+/* ════════════════════════════════════════════════════════════
+   [٩] FOCUS RING — Accessibility + Brand
+   ════════════════════════════════════════════════════════════ */
+:focus-visible {
+  outline:        2px solid var(--acc);
+  outline-offset: 2px;
+  border-radius:  4px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   [١٠] SELECTION COLOR
+   ════════════════════════════════════════════════════════════ */
+::selection {
+  background: rgba(83,74,183,.25);
+  color:      var(--ink);
+}

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ══ Favicon — URL حقيقي يقبله Google ══ -->
+  <!-- fnx-favicon v3 — الأيقونة الرسمية الموحدة -->
+<!-- الأولوية: SVG → PNG 32 → ICO → Apple Touch -->
+<link rel="icon" type="image/png" sizes="96x96"  href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="32x32"  href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16"  href="/favicon-16x16.png">
+<link rel="icon" type="image/x-icon"             href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180"     href="/apple-touch-icon.png">
+<link rel="apple-touch-icon-precomposed"         href="/apple-touch-icon.png">
+<!-- /fnx-favicon -->
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#534AB7">
+  <meta name="msapplication-TileColor" content="#534AB7">
+
+  <!-- ══ Theme Engine — في <head> قبل أي رسم ══ -->
+  <script>
+    (function(){
+      try{
+        var m=localStorage.getItem('fc-theme-mode')||'auto';
+        var s=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+        document.documentElement.setAttribute('data-theme',m==='auto'?s:(localStorage.getItem('fc-theme')||s));
+      }catch(e){}
+    })();
+    var _smq=window.matchMedia('(prefers-color-scheme:dark)');
+    function _gm(){try{return localStorage.getItem('fc-theme-mode')||'auto';}catch(e){return'auto';}}
+    function _upd(m){['auto','light','dark'].forEach(function(k){var e=document.getElementById('tb-'+k);if(e)e.className='tb'+(k===m?' on':'');});}
+    window.setThemeMode=function(m){
+      try{localStorage.setItem('fc-theme-mode',m);}catch(e){}
+      var t=m==='auto'?(_smq.matches?'dark':'light'):m;
+      document.documentElement.classList.add('th-t');
+      setTimeout(function(){document.documentElement.classList.remove('th-t');},320);
+      document.documentElement.setAttribute('data-theme',t);
+      try{localStorage.setItem('fc-theme',t);}catch(e){}
+      _upd(m);
+    };
+    _smq.addEventListener('change',function(e){if(_gm()==='auto')document.documentElement.setAttribute('data-theme',e.matches?'dark':'light');});
+    document.addEventListener('DOMContentLoaded',function(){_upd(_gm());});
+  </script>
+
+  <!-- ══ Fonts ══ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/static/css/variables.css">
+
+  <!-- ══ SEO ══ -->
+  <title>دورات تدريبية اونلاين | كورسات عربية مجانية ومدفوعة | Fnoax</title>
+  <meta name="description" content="اكتشف مئات الدورات التدريبية الاونلاين باللغة العربية — تسويق رقمي، ريادة أعمال، تطوير ذات، برمجة وتصميم. كورسات مجانية ومدفوعة من أفضل المدربين العرب على Fnoax.">
+  <meta name="keywords" content="دورات تدريبية اونلاين, كورسات عربية, تعلم اونلاين, دورات مجانية, تسويق رقمي, ريادة الأعمال, تطوير الذات, مدربين عرب, كورسات بالعربي">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  
+  <meta name="author" content="Fnoax">
+  <link rel="canonical" href="https://fnoax.com/courses">
+
+  <!-- Open Graph — صورة OG لجوجل وتويتر -->
+  <meta property="og:type"        content="website">
+  <meta property="og:locale"      content="ar_SA">
+  <meta property="og:site_name"   content="Fnoax">
+  <meta property="og:url"         content="https://fnoax.com/courses">
+  <meta property="og:title"       content="دورات تدريبية اونلاين بالعربي | Fnoax">
+  <meta property="og:description" content="مئات الدورات من أفضل المدربين العرب. كورسات مجانية ومدفوعة في التسويق والأعمال وتطوير الذات.">
+  
+  <!-- صورة OG — 1200×630px توليد SVG احترافي -->
+  <meta property="og:image"       content="https://fnoax.com/og-courses.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt"   content="دورات تدريبية اونلاين — Fnoax">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="دورات تدريبية اونلاين | Fnoax">
+  <meta name="twitter:description" content="اكتشف دورتك التدريبية القادمة من أفضل المدربين العرب.">
+  
+  <meta name="twitter:image"       content="https://fnoax.com/og-courses.png">
+
+  
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ItemList","name":"دورات تدريبية اونلاين","description":"قائمة الدورات التدريبية المتاحة على منصة Fnoax","url":"https://fnoax.com/courses","numberOfItems":1}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://fnoax.com"},{"@type":"ListItem","position":2,"name":"الدورات","item":"https://fnoax.com/courses"}]}
+  </script>
+
+  
+
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    /* ══ Design Tokens ══ */
+    :root{
+      --bg:#f7f7f9;
+      --surface:#ffffff;
+      --surface2:#f0f0f5;
+      --glass:rgba(255,255,255,0.72);
+      --border:rgba(0,0,0,.08);
+      --border2:rgba(0,0,0,.12);
+      --ink:#0a0a0f;
+      --ink2:#3d3d52;
+      --ink3:#8f8fa8;
+      --acc:#534AB7;
+      --acc-d:#3b3490;
+      --acc-lt:#edeaff;
+      --acc-glow:rgba(83,74,183,.18);
+      --green:#0ea05e;
+      --green-lt:#e6faf2;
+      --green-bd:#b3e6d0;
+      --purple-mid:#7B6EF6;
+      --pink:#D946EF;
+      --font:'Cairo',system-ui,sans-serif;
+      --font-display:'Cairo',system-ui,sans-serif;
+      --r:16px;--r-sm:10px;--r-xs:6px;
+      --sh:0 2px 20px rgba(0,0,0,.06);
+      --sh-md:0 8px 40px rgba(0,0,0,.10);
+      --sh-acc:0 8px 32px rgba(83,74,183,.22);
+      --nav-h:62px;
+      --safe-b:env(safe-area-inset-bottom,0px);
+    }
+    [data-theme=dark]{
+      --bg:#08080e;
+      --surface:#111118;
+      --surface2:#1a1a24;
+      --glass:rgba(17,17,24,0.82);
+      --border:rgba(255,255,255,.07);
+      --border2:rgba(255,255,255,.12);
+      --ink:#f0f0fa;
+      --ink2:#a0a0c0;
+      --ink3:#55556a;
+      --acc-lt:#1c1840;
+      --acc-glow:rgba(83,74,183,.25);
+      --green:#2dd488;
+      --green-lt:#0a2018;
+      --green-bd:#1a4a30;
+      --sh:0 2px 20px rgba(0,0,0,.4);
+      --sh-md:0 8px 40px rgba(0,0,0,.55);
+    }
+    html.th-t,html.th-t *{transition:background-color .3s,color .3s,border-color .3s,box-shadow .3s !important}
+    html{scroll-behavior:smooth}
+    /* [MKT-STICKY] variables.css يضع html,body{height:100%} فيُحصر body بارتفاع الشاشة
+       ويصعد الرأس الثابت (sticky) عند نهاية صندوقه؛ نُلغيه في هذه الصفحة وحدها */
+    html,body{height:auto}
+    body{font-family:var(--font);background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+    /* ══ NAV ══ */
+    .nav{
+      position:sticky;top:0;z-index:300;height:var(--nav-h);
+      background:var(--glass);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+      border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 20px;gap:12px;
+    }
+    .fnx-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+    .fnx-mark{
+      width:36px;height:36px;border-radius:10px;
+      background:linear-gradient(135deg,var(--acc),var(--purple-mid));
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      box-shadow:0 4px 14px var(--acc-glow);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .fnx-logo:hover .fnx-mark{transform:scale(1.06);box-shadow:0 6px 20px var(--acc-glow)}
+    .fnx-mark svg{width:58%;height:58%}
+    .fnx-word{font-family:var(--font-display);font-weight:800;font-size:1.1rem;letter-spacing:-.03em;color:var(--ink)}
+    @media(max-width:360px){.fnx-word{display:none}}
+
+    /* Theme Buttons */
+    .tc{display:flex;align-items:center;gap:1px;border:1px solid var(--border2);border-radius:40px;padding:3px;background:var(--surface2)}
+    .tb{
+      width:30px;height:30px;border-radius:40px;border:none;
+      background:transparent;cursor:pointer;color:var(--ink3);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.82rem;transition:all .15s;line-height:1;
+    }
+    .tb:hover{color:var(--acc)}
+    .tb.on{background:var(--acc);color:#fff;box-shadow:0 2px 10px var(--acc-glow)}
+
+    .nav-r{display:flex;align-items:center;gap:8px}
+    .btn{
+      padding:7px 16px;border-radius:999px;font-size:.82rem;font-weight:600;
+      text-decoration:none;cursor:pointer;border:none;font-family:var(--font);
+      white-space:nowrap;transition:all .15s;display:inline-flex;align-items:center;gap:6px;
+    }
+    .btn-ghost{border:1.5px solid var(--border2);color:var(--ink2);background:transparent}
+    .btn-ghost:hover{background:var(--surface2);border-color:var(--border2)}
+    .btn-prim{background:linear-gradient(135deg,var(--acc),var(--purple-mid));color:#fff;box-shadow:0 4px 16px var(--acc-glow)}
+    .btn-prim:hover{box-shadow:0 6px 24px var(--acc-glow);transform:translateY(-1px)}
+    @media(max-width:480px){.btn-ghost{display:none}}
+    .av{width:32px;height:32px;border-radius:50%;background:var(--acc-lt);color:var(--acc);
+      display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;
+      overflow:hidden;flex-shrink:0;border:2px solid var(--border2)}
+    .av img{width:100%;height:100%;object-fit:cover}
+
+    /* ══ HERO ══ */
+    .hero{
+      position:relative;overflow:hidden;
+      background:linear-gradient(145deg,#1e1760 0%,var(--acc) 35%,var(--purple-mid) 65%,var(--pink) 100%);
+      padding:56px 20px 100px;text-align:center;color:#fff;
+    }
+    /* نقاط ضوئية خلفية */
+    .hero::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 60% 50% at 30% 40%,rgba(255,255,255,.12),transparent),
+                 radial-gradient(ellipse 40% 60% at 80% 70%,rgba(217,70,239,.2),transparent);
+      pointer-events:none;
+    }
+    /* نمط نقاط خفي */
+    .hero::after{
+      content:'';position:absolute;inset:0;
+      background-image:radial-gradient(circle,rgba(255,255,255,.12) 1px,transparent 1px);
+      background-size:28px 28px;
+      pointer-events:none;opacity:.6;
+    }
+    .hero-inner{position:relative;z-index:1}
+    .hero-label{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+      backdrop-filter:blur(8px);border-radius:999px;
+      padding:5px 14px;font-size:.75rem;font-weight:600;margin-bottom:18px;
+    }
+    .hero h1{
+      font-family:var(--font-display);
+      font-size:clamp(1.6rem,5vw,2.8rem);
+      font-weight:800;line-height:1.2;margin-bottom:12px;
+      text-shadow:0 2px 20px rgba(0,0,0,.2);
+    }
+    .hero-sub{
+      font-size:clamp(.85rem,2vw,.95rem);opacity:.88;
+      margin-bottom:28px;line-height:1.6;
+    }
+    .hero-stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+    .hs{
+      background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+      backdrop-filter:blur(8px);border-radius:var(--r);
+      padding:12px 20px;min-width:100px;text-align:center;
+    }
+    .hs strong{display:block;font-family:var(--font-display);font-size:1.6rem;font-weight:800;line-height:1}
+    .hs span{font-size:.72rem;opacity:.82;margin-top:2px;display:block}
+
+    /* ══ SEARCH — منسدل للأسفل من Hero ══ */
+    .search-section{
+      max-width:620px;margin:-34px auto 0;
+      position:relative;z-index:10;padding:0 16px;
+    }
+    .search-card{
+      background:var(--surface);border-radius:var(--r);
+      box-shadow:var(--sh-md);border:1px solid var(--border);
+      padding:8px;display:flex;gap:8px;align-items:center;
+    }
+    /* ★ FIX: input البحث على الجوال — أزلنا value attribute المشكل */
+    .search-card input{
+      flex:1;border:none;outline:none;
+      padding:10px 14px;
+      font-family:var(--font);font-size:.9rem;
+      background:var(--surface2);color:var(--ink);
+      border-radius:var(--r-sm);min-width:0;
+      transition:background .15s;
+    }
+    .search-card input:focus{background:var(--acc-lt)}
+    .search-card input::placeholder{color:var(--ink3)}
+    .search-card button{
+      background:linear-gradient(135deg,var(--acc),var(--purple-mid));
+      color:#fff;border:none;cursor:pointer;
+      padding:10px 20px;border-radius:var(--r-sm);
+      font-size:.86rem;font-weight:600;font-family:var(--font);
+      flex-shrink:0;display:flex;align-items:center;gap:6px;
+      transition:opacity .15s,transform .15s;white-space:nowrap;
+    }
+    .search-card button:hover{opacity:.9;transform:translateY(-1px)}
+    /* على الجوال: نُخفي نص الزر ونُبقي الأيقونة */
+    @media(max-width:400px){
+      .search-card button .btn-txt{display:none}
+      .search-card button{padding:10px 14px}
+    }
+
+    /* ══ CATEGORIES ══ */
+    .cats-section{max-width:1200px;margin:24px auto 0;padding:0 16px}
+    .cats-scroll{
+      display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+      scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    }
+    .cats-scroll::-webkit-scrollbar{display:none}
+    .cat{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:8px 16px;border-radius:999px;font-size:.8rem;font-weight:600;
+      border:1.5px solid var(--border2);background:var(--surface);color:var(--ink2);
+      cursor:pointer;white-space:nowrap;flex-shrink:0;text-decoration:none;
+      transition:all .15s;-webkit-tap-highlight-color:transparent;
+    }
+    .cat:hover,.cat.on{
+      background:var(--acc);color:#fff;border-color:var(--acc);
+      box-shadow:0 4px 16px var(--acc-glow);transform:translateY(-1px);
+    }
+
+    /* ══ MAIN ══ */
+    .main{max-width:1200px;margin:0 auto;padding:24px 16px 120px}
+
+    /* Recently Viewed */
+    .rv-wrap{margin-bottom:28px}
+    .section-hd{
+      display:flex;align-items:center;gap:8px;
+      font-size:.8rem;font-weight:700;color:var(--ink3);
+      margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase;
+    }
+    .section-hd::after{content:'';flex:1;height:1px;background:var(--border)}
+    .rv-row{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .rv-row::-webkit-scrollbar{display:none}
+    .rv-card{
+      flex-shrink:0;width:150px;
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--r-sm);overflow:hidden;text-decoration:none;color:inherit;
+      transition:all .18s;
+    }
+    .rv-card:hover{box-shadow:var(--sh-md);transform:translateY(-3px)}
+    .rv-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--acc-lt)}
+    .rv-ph{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--acc-lt),var(--acc-glow));display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+    .rv-ttl{padding:7px 9px;font-size:.7rem;font-weight:600;line-height:1.35;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink2)}
+
+    /* ══ FILTERS ══ */
+    .filters{
+      display:flex;gap:6px;align-items:center;
+      margin-bottom:20px;padding:12px 14px;
+      background:var(--surface);border:1px solid var(--border);
+      border-radius:var(--r);overflow-x:auto;scrollbar-width:none;
+    }
+    .filters::-webkit-scrollbar{display:none}
+    .fg{display:flex;gap:4px;flex-shrink:0}
+    .chip{
+      padding:6px 12px;border-radius:999px;font-size:.76rem;font-weight:600;
+      border:1.5px solid var(--border2);background:transparent;color:var(--ink2);
+      cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .13s;
+      text-decoration:none;
+    }
+    .chip:hover,.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+    .fsep{width:1px;height:18px;background:var(--border2);flex-shrink:0;margin:0 2px}
+    .fcnt{
+      margin-right:auto;font-size:.76rem;color:var(--ink3);font-weight:600;
+      flex-shrink:0;white-space:nowrap;
+      background:var(--surface2);padding:4px 10px;border-radius:999px;
+    }
+
+    /* ══ GRID ══ */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:20px;
+    }
+    @media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+    @media(max-width:380px){.grid{grid-template-columns:1fr}}
+
+    /* ══ SKELETON ══ */
+    .sk{background:var(--surface);border-radius:var(--r);border:1px solid var(--border);overflow:hidden}
+    .sh{
+      background:linear-gradient(90deg,var(--surface2) 25%,var(--border2) 50%,var(--surface2) 75%);
+      background-size:200% 100%;animation:shi 1.4s ease infinite;border-radius:4px;
+    }
+    @keyframes shi{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .sh-cv{width:100%;aspect-ratio:16/9;border-radius:0}
+    .sh-bd{padding:14px;display:flex;flex-direction:column;gap:8px}
+    .sh-t1{height:13px;width:82%}.sh-t2{height:11px;width:58%}.sh-t3{height:10px;width:40%}
+    .sh-ft{height:36px;border-top:1px solid var(--border);margin:8px 14px 14px;border-radius:6px}
+
+    /* ══ CARD ══ */
+    .card{
+      background:var(--surface);border-radius:var(--r);
+      border:1px solid var(--border);overflow:hidden;
+      box-shadow:var(--sh);display:flex;flex-direction:column;
+      text-decoration:none;color:inherit;position:relative;
+      transition:transform .2s ease,box-shadow .2s ease,border-color .2s;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:var(--border2)}
+    @media(hover:none){.card:hover{transform:none;box-shadow:var(--sh)}}
+
+    .feat-ribbon{
+      position:absolute;top:10px;right:10px;z-index:2;
+      background:linear-gradient(135deg,#f59e0b,#ef4444);
+      color:#fff;padding:3px 10px;border-radius:999px;
+      font-size:.62rem;font-weight:700;
+      box-shadow:0 2px 8px rgba(239,68,68,.35);
+    }
+
+    .card-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--acc-lt)}
+    .card-ph{
+      width:100%;aspect-ratio:16/9;
+      background:linear-gradient(135deg,var(--acc-lt) 0%,var(--acc-glow) 100%);
+      display:flex;align-items:center;justify-content:center;font-size:2.4rem;
+    }
+
+    .card-body{padding:14px 14px 10px;flex:1;display:flex;flex-direction:column;gap:7px}
+
+    .badges{display:flex;gap:4px;flex-wrap:wrap}
+    .bdg{
+      padding:3px 9px;border-radius:999px;
+      font-size:.65rem;font-weight:700;
+      display:inline-flex;align-items:center;gap:3px;
+    }
+    .bdg-free{background:var(--green-lt);color:var(--green);border:1.5px solid var(--green-bd)}
+    .bdg-paid{background:#ede9fe;color:#5b21b6;border:1.5px solid #c4b5fd}
+    [data-theme=dark] .bdg-paid{background:#1c1840;color:#a78bfa;border-color:#3d2878}
+    .bdg-beg{background:#dbeafe;color:#1e40af;border:1.5px solid #bfdbfe}
+    .bdg-mid{background:#fef3c7;color:#92400e;border:1.5px solid #fde68a}
+    .bdg-adv{background:#fee2e2;color:#991b1b;border:1.5px solid #fecaca}
+    [data-theme=dark] .bdg-beg{background:#1e3a5f;color:#93c5fd;border-color:#2563eb55}
+    [data-theme=dark] .bdg-mid{background:#3d2c00;color:#fcd34d;border-color:#92400e55}
+    [data-theme=dark] .bdg-adv{background:#3d0f0f;color:#fca5a5;border-color:#dc262655}
+
+    .card-title{
+      font-size:.9rem;font-weight:700;line-height:1.38;color:var(--ink);
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .card-desc{
+      font-size:.74rem;color:var(--ink3);line-height:1.55;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    @media(max-width:640px){.card-desc{display:none}}
+
+    .card-meta{
+      display:flex;gap:8px;font-size:.7rem;color:var(--ink3);
+      align-items:center;flex-wrap:wrap;margin-top:auto;
+    }
+    .meta-dot{width:3px;height:3px;border-radius:50%;background:var(--ink3);flex-shrink:0}
+
+    .card-foot{
+      display:flex;align-items:center;gap:8px;
+      padding:10px 14px 12px;border-top:1px solid var(--border);
+      margin-top:auto;background:var(--surface2);
+    }
+    .inst-av{
+      width:26px;height:26px;border-radius:50%;
+      background:linear-gradient(135deg,var(--acc-lt),var(--acc-glow));
+      color:var(--acc);display:flex;align-items:center;justify-content:center;
+      font-weight:700;font-size:.68rem;overflow:hidden;flex-shrink:0;
+      border:2px solid var(--border2);
+    }
+    .inst-av img{width:100%;height:100%;object-fit:cover}
+    .inst-nm{
+      font-size:.72rem;font-weight:600;color:var(--ink3);flex:1;
+      min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    }
+    .card-price{flex-shrink:0;text-align:left}
+    .p-free{font-size:.82rem;font-weight:700;color:var(--green)}
+    .p-paid{font-size:.86rem;font-weight:800;color:var(--acc)}
+    .p-orig{font-size:.65rem;color:var(--ink3);text-decoration:line-through;display:block;line-height:1.2}
+
+    /* ══ EMPTY ══ */
+    .empty{
+      grid-column:1/-1;text-align:center;padding:64px 20px;
+      color:var(--ink3);
+    }
+    .empty-icon{font-size:3rem;margin-bottom:14px;display:block;opacity:.5}
+    .empty p{font-size:.88rem;line-height:1.7}
+
+    /* ══ PAGINATION ══ */
+    .pgn{display:flex;justify-content:center;gap:6px;margin-top:36px;flex-wrap:wrap}
+    .pb{
+      min-width:36px;height:36px;padding:0 10px;border-radius:var(--r-sm);
+      border:1.5px solid var(--border2);background:var(--surface);color:var(--ink2);
+      cursor:pointer;display:flex;align-items:center;justify-content:center;
+      text-decoration:none;font-size:.82rem;font-weight:600;transition:all .13s;
+    }
+    .pb:hover{background:var(--surface2)}
+    .pb.on{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 4px 16px var(--acc-glow)}
+    .pb.off{opacity:.3;pointer-events:none}
+
+    /* ══ SEO TEXT ══ */
+    .seo-band{
+      background:var(--surface);border-top:1px solid var(--border);
+      padding:32px 20px;text-align:center;
+    }
+    .seo-band-inner{max-width:760px;margin:0 auto}
+    .seo-band h2{font-size:1rem;font-weight:700;color:var(--ink2);margin-bottom:10px}
+    .seo-band p{font-size:.8rem;color:var(--ink3);line-height:1.8}
+    .seo-keywords{
+      display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+      margin-top:14px;
+    }
+    .seo-tag{
+      padding:4px 12px;border-radius:999px;
+      background:var(--surface2);color:var(--ink3);
+      font-size:.72rem;font-weight:600;border:1px solid var(--border);
+    }
+
+    /* ══ FOOTER ══ */
+    footer{
+      text-align:center;padding:24px 16px;
+      border-top:1px solid var(--border);
+      color:var(--ink3);font-size:.76rem;line-height:1.8;
+    }
+    footer a{color:var(--ink3);text-decoration:none;transition:color .13s}
+    footer a:hover{color:var(--acc)}
+    @media(max-width:640px){footer{padding-bottom:calc(24px + 52px + var(--safe-b))}}
+
+    /* ══ MOBILE BAR ══ */
+    .mob-bar{
+      display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;
+      background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+      border-top:1px solid var(--border);
+      padding:10px 20px;padding-bottom:calc(10px + var(--safe-b));
+      font-size:.78rem;font-weight:600;color:var(--ink3);
+      text-align:center;
+    }
+    @media(max-width:640px){.mob-bar{display:block}}
+  /* [MKT-SEC] صف تبويبات الأقسام */
+.sec-tabs{max-width:1200px;margin:18px auto 0;padding:0 16px;display:flex;justify-content:center}
+  /* [MKT-SEC] إصلاح N74: لا هامش سالب حين يسبق التبويبان البحث */
+.sec-tabs + .search-section{margin-top:18px}
+</style>
+</head>
+
+<body
+  data-q=""
+  data-sort="popular"
+  data-price="all"
+  data-level=""
+>
+<div id="fnx-notice" dir="rtl" role="note" style="position:relative;z-index:2147483000;background:#fff4ce;color:#3d2f00;border-bottom:1px solid #e5c365;padding:10px 16px;text-align:center;font-size:14px;line-height:1.8">المنصة قيد التطوير: التسجيل والدفع وعرض التفاصيل والتقييمات متوقفة مؤقتًا في هذه النسخة. للتواصل: <a href="mailto:fnoax.auth@gmail.com" style="color:inherit;text-decoration:underline">fnoax.auth@gmail.com</a></div>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="nav">
+  <a href="/" class="fnx-logo" aria-label="Fnoax">
+    <div class="fnx-mark">
+      <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g transform="translate(20,19)"><g transform="rotate(-18)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.85"/></g><g transform="rotate(42)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.7"/></g><g transform="rotate(102)"><ellipse cx="0" cy="0" rx="15.5" ry="5.6" stroke="white" stroke-width="1.5" opacity="0.55"/></g><circle cx="0" cy="0" r="6.2" fill="white"/><circle cx="-11.2" cy="7.2" r="3.3" fill="#D946EF"/><circle cx="15.2" cy="0.8" r="2.6" fill="white" opacity="0.9"/><circle cx="-6.4" cy="-12.1" r="2" fill="white" opacity="0.75"/></g></svg>
+    </div>
+    <span class="fnx-word">Fnoax</span>
+  </a>
+
+  <div class="nav-r">
+    <div class="tc" role="group" aria-label="وضع العرض">
+      <button class="tb" id="tb-auto"  onclick="setThemeMode('auto')"  title="تلقائي">A</button>
+      <button class="tb" id="tb-light" onclick="setThemeMode('light')" title="فاتح">&#9788;</button>
+      <button class="tb" id="tb-dark"  onclick="setThemeMode('dark')"  title="داكن">&#9790;</button>
+    </div>
+    
+      <a href="/auth"    class="btn btn-ghost">دخول</a>
+      <a href="/auth" class="btn btn-prim"><i class="fa-solid fa-bolt" style="font-size:.75rem"></i> ابدأ مجاناً</a>
+    
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+
+<section class="hero" aria-label="سوق الدورات">
+  <div class="hero-inner">
+    <div class="hero-label">🎓 1 دورة تدريبية متاحة</div>
+    <h1>تعلّم من أفضل<br>المدربين العرب</h1>
+    <p class="hero-sub">
+      دورات تدريبية اونلاين في التسويق الرقمي، ريادة الأعمال،<br>
+      تطوير الذات، البرمجة، التصميم والمزيد
+    </p>
+    <div class="hero-stats">
+      <div class="hs">
+        <strong>1</strong>
+        <span>دورة تدريبية</span>
+      </div>
+      <div class="hs">
+        <strong>1</strong>
+        <span>مدرب ومدربة</span>
+      </div>
+      <div class="hs">
+        <strong>100%</strong>
+        <span>محتوى عربي</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ══ SECTION TABS ══ -->
+<div class="sec-tabs">
+  <nav class="fg" aria-label="أقسام السوق">
+    <a href="/courses" class="chip on" aria-current="page">🎓 الدورات</a>
+    <a href="/courses?section=products" class="chip">🛍️ المنتجات الرقمية</a>
+  </nav>
+</div>
+
+
+
+
+<!-- ══ SEARCH ★ FIX: input قابل للكتابة على الجوال ══ -->
+<div class="search-section" role="search">
+  <div class="search-card">
+    <input
+      type="search"
+      id="srch"
+      placeholder="ابحث عن دورة أو مدرب..."
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+      aria-label="ابحث في الدورات التدريبية"
+      inputmode="search"
+    >
+    <button onclick="doSearch()" aria-label="بحث">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span class="btn-txt">بحث</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══ CATEGORIES ══ -->
+<div class="cats-section">
+  <nav class="cats-scroll" aria-label="تصنيفات الدورات">
+    <a href="#" class="cat on"  data-cat=""          onclick="setCat('');return false;">🌐 الكل</a>
+    <a href="#" class="cat"     data-cat="marketing"  onclick="setCat('marketing');return false;">📣 تسويق رقمي</a>
+    <a href="#" class="cat"     data-cat="business"   onclick="setCat('business');return false;">💼 ريادة أعمال</a>
+    <a href="#" class="cat"     data-cat="selfdev"    onclick="setCat('selfdev');return false;">🧠 تطوير ذات</a>
+    <a href="#" class="cat"     data-cat="tech"       onclick="setCat('tech');return false;">💻 برمجة وتقنية</a>
+    <a href="#" class="cat"     data-cat="design"     onclick="setCat('design');return false;">🎨 تصميم إبداعي</a>
+    <a href="#" class="cat"     data-cat="finance"    onclick="setCat('finance');return false;">💰 مالية واستثمار</a>
+    <a href="#" class="cat"     data-cat="health"     onclick="setCat('health');return false;">🌿 صحة ورياضة</a>
+  </nav>
+</div>
+
+
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  
+  <!-- Recently Viewed -->
+  <div class="rv-wrap" id="rv-wrap" style="display:none">
+    <div class="section-hd">شاهدته مؤخراً</div>
+    <div class="rv-row" id="rv-row"></div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters" role="toolbar" aria-label="فلاتر البحث">
+    <div class="fg">
+      <a href="#" class="chip on" onclick="setF('sort','popular');return false;">🔥 الأكثر رواجاً</a>
+      <a href="#" class="chip " onclick="setF('sort','newest');return false;">✨ الأحدث</a>
+      <a href="#" class="chip " onclick="setF('sort','free');return false;">🎁 مجاني</a>
+    </div>
+    <div class="fsep"></div>
+    <div class="fg">
+      <a href="#" class="chip on" onclick="setF('price','all');return false;">الكل</a>
+      <a href="#" class="chip " onclick="setF('price','free');return false;">مجاني</a>
+      <a href="#" class="chip " onclick="setF('price','paid');return false;">مدفوع</a>
+    </div>
+    <div class="fsep"></div>
+    <div class="fg">
+      <a href="#" class="chip on" onclick="setF('level','');return false;">كل المستويات</a>
+      <a href="#" class="chip " onclick="setF('level','beginner');return false;">مبتدئ</a>
+      <a href="#" class="chip " onclick="setF('level','intermediate');return false;">متوسط</a>
+      <a href="#" class="chip " onclick="setF('level','advanced');return false;">متقدم</a>
+    </div>
+    <span class="fcnt" id="cnt" aria-live="polite">1 دورة</span>
+  </div>
+
+  
+
+  
+
+  <!-- Grid -->
+  
+  <div class="grid" id="grid">
+    
+      
+        
+        <a href="/u/alshebh2012a_0348d0#pdv=49&amp;t=course" class="card"
+           data-id="49"
+           data-title="مجاني باقة النمو"
+           data-cover=""
+           onclick="trackRV(this)"
+           aria-label="مجاني باقة النمو">
+
+          
+
+          
+            <div class="card-ph">🎓</div>
+          
+
+          <div class="card-body">
+            <div class="badges">
+              <span class="bdg bdg-free">✓ مجاني</span>
+              
+              
+            </div>
+            <h2 class="card-title">مجاني باقة النمو</h2>
+            
+            <div class="card-meta">
+              <span><i class="fa-solid fa-circle-play" style="font-size:.65rem;color:var(--acc)"></i> 1 درس</span>
+              <span class="meta-dot"></span>
+              <span><i class="fa-solid fa-users" style="font-size:.65rem;color:var(--acc)"></i> 1</span>
+            </div>
+          </div>
+
+          <div class="card-foot">
+            <div class="inst-av">
+              
+                <img src="https://fnoax-storage1.b-cdn.net/avatars/220/1786214672366-2c3000.webp" alt="" loading="lazy" onerror='this.style.display="none"'>
+              
+            </div>
+            <span class="inst-nm">Abdul Jabbar Abd Albari</span>
+            <div class="card-price">
+              
+                <span class="p-free">مجاناً</span>
+              
+            </div>
+          </div>
+        </a>
+      
+    
+  </div>
+
+  
+
+  <!-- Pagination -->
+  
+
+</main>
+
+<!-- SEO Content -->
+
+<section class="seo-band">
+  <div class="seo-band-inner">
+    <h2>منصة Fnoax — وجهتك للتعلّم الاونلاين بالعربي</h2>
+    <p>
+      اكتشف مئات الدورات التدريبية الاونلاين من أفضل المدربين والمدربات العرب.
+      تعلم <strong>التسويق الرقمي</strong>، <strong>ريادة الأعمال</strong>، <strong>تطوير الذات</strong>،
+      <strong>البرمجة</strong>، <strong>التصميم الجرافيكي</strong> والمزيد — بوتيرتك الخاصة.
+    </p>
+    <div class="seo-keywords">
+      <span class="seo-tag">دورات تدريبية اونلاين</span>
+      <span class="seo-tag">كورسات عربية</span>
+      <span class="seo-tag">تعلم عن بعد</span>
+      <span class="seo-tag">دورات مجانية</span>
+      <span class="seo-tag">تسويق رقمي</span>
+      <span class="seo-tag">ريادة أعمال</span>
+      <span class="seo-tag">تطوير ذات</span>
+      <span class="seo-tag">برمجة وتقنية</span>
+    </div>
+  </div>
+</section>
+
+
+
+<footer>
+  <p>© 2026 <strong>Fnoax</strong> — جميع الحقوق محفوظة</p>
+  <p style="margin-top:6px">
+    <a href="/">الرئيسية</a> &nbsp;·&nbsp;
+    <a href="/courses">الدورات</a> &nbsp;·&nbsp;
+    <a href="/courses?section=products">المنتجات الرقمية</a> &nbsp;·&nbsp;
+    <a href="/privacy">الخصوصية</a> &nbsp;·&nbsp;
+    <a href="/terms">الشروط</a>
+  </p>
+</footer>
+
+
+<div class="mob-bar" id="mob-bar" aria-live="polite">
+  <span id="mob-cnt">1 دورة</span>
+</div>
+
+<script>
+/* ══ State — يُقرأ من data attributes على <body> ══ */
+var ST = { q:'', sort:'popular', price:'all', level:'', cat:'', page:1 };
+(function(){
+  var b = document.body;
+  ST.q     = b.dataset.q     || '';
+  ST.sort  = b.dataset.sort  || 'popular';
+  ST.price = b.dataset.price || 'all';
+  ST.level = b.dataset.level || '';
+  /* ★ FIX: ملء input البحث من state بعد تحميل DOM */
+  var si = document.getElementById('srch');
+  if (si && ST.q) si.value = ST.q;
+})();
+
+/* ══ Filters ══ */
+function setF(k,v){ ST[k]=v; ST.page=1; load(); }
+function doSearch(){
+  ST.q = (document.getElementById('srch').value || '').trim();
+  ST.page=1; load();
+}
+function goP(p){ if(p<1)return; ST.page=p; window.scrollTo({top:0,behavior:'smooth'}); load(); }
+function setCat(cat){
+  ST.cat=cat; ST.page=1;
+  document.querySelectorAll('.cat').forEach(function(el){
+    el.classList.toggle('on', el.dataset.cat===cat);
+  });
+  load();
+}
+
+/* ★ FIX: يدعم Enter والبحث باللمس على الجوال */
+var _si = document.getElementById('srch');
+_si.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); doSearch(); } });
+_si.addEventListener('search',  function(){ doSearch(); }); /* زر X في search input */
+
+/* ══ Skeleton ══ */
+function showSkel(){
+  var g=document.getElementById('grid'), h='';
+  for(var i=0;i<8;i++){
+    h+='<div class="sk"><div class="sh sh-cv"></div>'
+      +'<div class="sh-bd"><div class="sh sh-t1"></div>'
+      +'<div class="sh sh-t2"></div><div class="sh sh-t3"></div></div>'
+      +'<div class="sh sh-ft"></div></div>';
+  }
+  g.innerHTML=h;
+}
+
+/* ══ AJAX ══ */
+var _lt=null;
+function load(){ clearTimeout(_lt); _lt=setTimeout(_do,240); }
+function _do(){ return; 
+  var p=new URLSearchParams({q:ST.q,sort:ST.sort,price:ST.price,level:ST.level,cat:ST.cat,page:ST.page});
+  showSkel();
+  fetch('/api/courses/json?'+p.toString(),{headers:{'Accept':'application/json'}})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!d.success) return;
+      var txt=(d.total||0)+' دورة';
+      document.getElementById('cnt').textContent=txt;
+      var mb=document.getElementById('mob-cnt'); if(mb) mb.textContent=txt;
+      renderGrid(d.courses||[]);
+      renderPgn(d.pages||1, d.currentPage||1);
+      history.replaceState(null,'','/courses?'+p.toString());
+    })
+    .catch(function(){
+      document.getElementById('grid').innerHTML=
+        '<div class="empty"><span class="empty-icon">📶</span><p>تعذّر التحميل — تحقق من الاتصال</p></div>';
+    });
+}
+
+/* ══ is_free helper ══ */
+function isFreeC(c){ return c.is_free==1||c.is_free===true||c.is_free==='1'; }
+
+/* ══ Render Grid ══ */
+
+/* ══ mkAv: بناء HTML صورة المدرب بشكل آمن ══ */
+function mkAv(src, name) {
+  if (!src) return (name || 'م').charAt(0);
+  var img = document.createElement('img');
+  img.src = src;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.style.width = '100%';
+  img.style.height = '100%';
+  img.style.objectFit = 'cover';
+  img.addEventListener('error', function() { this.style.display = 'none'; });
+  return img.outerHTML;
+}
+
+var LM={beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم'};
+var LC={beginner:'bdg-beg',intermediate:'bdg-mid',advanced:'bdg-adv'};
+
+function renderGrid(cs){
+  var g=document.getElementById('grid');
+  if(!cs.length){
+    g.innerHTML='<div class="empty"><span class="empty-icon">🎓</span><p>لا توجد دورات مطابقة</p></div>';
+    return;
+  }
+  var h='';
+  for(var i=0;i<cs.length;i++){
+    var c=cs[i];
+    var fr=isFreeC(c), pd=!fr;
+    var hs=pd&&c.sale_price&&parseFloat(c.sale_price)>0&&parseFloat(c.sale_price)<parseFloat(c.price||0);
+    var dp=hs?parseFloat(c.sale_price):parseFloat(c.price||0);
+    var cu=c.currency||'SAR';
+    var av=c.instructor_avatar||'';
+    var avS=av?(av.startsWith('http')?av:'/uploads/avatars/'+av.split('/').pop()):'';
+    var avH=mkAv(avS, c.instructor_name);
+    var cv=(!c.cover||c.cover.length>400)
+      ?'<div class="card-ph">🎓</div>'
+      :'<img class="card-thumb" src="'+eh(c.cover)+'" alt="'+eh(c.title)+'" loading="lazy">';
+    var url=c.instructor_handle?'/u/'+encodeURIComponent(c.instructor_handle)+'/category/courses#pdv='+parseInt(c.id,10)+'&amp;t=course':'/courses';
+    var bf=fr?'<span class="bdg bdg-free">✓ مجاني</span>':'';
+    var bp=pd?'<span class="bdg bdg-paid">💎 مدفوع</span>':'';
+    var lk=c.level&&LM[c.level]?c.level:'';
+    var bl=lk?'<span class="bdg '+LC[lk]+'">'+LM[lk]+'</span>':'';
+    var ml=c.lessons_count>0?'<span><i class="fa-solid fa-circle-play" style="font-size:.65rem;color:var(--acc)"></i> '+c.lessons_count+' درس</span>':'';
+    var me=c.enrollments>0?'<span><i class="fa-solid fa-users" style="font-size:.65rem;color:var(--acc)"></i> '+Number(c.enrollments).toLocaleString('ar-u-ca-gregory-nu-latn')+'</span>':'';
+    var dot=ml&&me?'<span class="meta-dot"></span>':'';
+    var ph=fr?'<span class="p-free">مجاناً</span>'
+      :(hs?'<span class="p-orig">'+parseFloat(c.price).toFixed(0)+' '+cu+'</span>':'')
+       +'<span class="p-paid">'+dp.toFixed(0)+' '+cu+'</span>';
+    var feat=c.is_featured?'<div class="feat-ribbon">⭐ مميز</div>':'';
+
+    h+='<a href="'+url+'" class="card"'
+      +' data-id="'+eh(c.id)+'"'
+      +' data-title="'+eh(c.title)+'"'
+      +' data-cover="'+(c.cover&&c.cover.length<400?eh(c.cover):'')+'"'
+      +' onclick="trackRV(this)">'
+      +feat+cv
+      +'<div class="card-body">'
+        +'<div class="badges">'+bf+bp+bl+'</div>'
+        +'<h2 class="card-title">'+eh(c.title)+'</h2>'
+        +(c.short_desc?'<p class="card-desc">'+eh(c.short_desc)+'</p>':'')
+        +'<div class="card-meta">'+ml+dot+me+'</div>'
+      +'</div>'
+      +'<div class="card-foot">'
+        +'<div class="inst-av">'+avH+'</div>'
+        +'<span class="inst-nm">'+eh(c.instructor_name||'مدرب')+'</span>'
+        +'<div class="card-price">'+ph+'</div>'
+      +'</div>'
+    +'</a>';
+  }
+  g.innerHTML=h;
+}
+
+/* ══ Render Pagination ══ */
+function renderPgn(pages,cur){
+  var el=document.getElementById('pgn');
+  if(!el){ el=document.createElement('nav'); el.id='pgn'; el.className='pgn'; document.querySelector('.main').appendChild(el); }
+  if(pages<=1){ el.innerHTML=''; return; }
+  var h='<a href="#" class="pb '+(cur===1?'off':'')+'" onclick="goP('+(cur-1)+');return false;">‹</a>';
+  for(var p=1;p<=pages;p++) h+='<a href="#" class="pb '+(p===cur?'on':'')+'" onclick="goP('+p+');return false;">'+p+'</a>';
+  h+='<a href="#" class="pb '+(cur===pages?'off':'')+'" onclick="goP('+(cur+1)+');return false;">›</a>';
+  el.innerHTML=h;
+}
+
+/* ══ Recently Viewed ══ */
+function trackRV(el){
+  try{
+    var rv=JSON.parse(localStorage.getItem('fnoax_rv')||'[]');
+    rv=rv.filter(function(x){return x.id!==el.dataset.id;});
+    rv.unshift({id:el.dataset.id,title:el.dataset.title,cover:el.dataset.cover,href:el.href});
+    localStorage.setItem('fnoax_rv',JSON.stringify(rv.slice(0,8)));
+  }catch(e){}
+}
+(function(){
+  try{
+    var rv=JSON.parse(localStorage.getItem('fnoax_rv')||'[]');
+    if(!rv.length) return;
+    document.getElementById('rv-wrap').style.display='block';
+    var h='';
+    for(var i=0;i<rv.length;i++){
+      var ci=rv[i];
+      var ct=ci.cover?'<img class="rv-thumb" src="'+eh(ci.cover)+'" alt="" loading="lazy">':'<div class="rv-ph">🎓</div>';
+      h+='<a href="'+eh(ci.href)+'" class="rv-card">'+ct+'<div class="rv-ttl">'+eh(ci.title)+'</div></a>';
+    }
+    document.getElementById('rv-row').innerHTML=h;
+  }catch(e){}
+})();
+
+function eh(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+</script>
+
+</body>
+</html>
