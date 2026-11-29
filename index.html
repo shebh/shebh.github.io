@@ -326,7 +326,7 @@ body::before {
 }
 .nav-links a {
   font-size: .875rem; font-weight: 600; color: var(--ink2);
-  transition: color .2s;
+  transition: color .2s; white-space: nowrap;
 }
 .nav-links a:hover { color: var(--ink); }
 .nav-btns { display: flex; align-items: center; gap: 10px; }
@@ -341,7 +341,7 @@ body::before {
   padding: 8px 18px; border-radius: 40px;
   font-size: .855rem; font-weight: 700; color: var(--ink2);
   background: transparent; border: 1.5px solid var(--bdr);
-  transition: .2s; cursor: pointer; font-family: var(--font);
+  transition: .2s; cursor: pointer; font-family: var(--font); white-space: nowrap;
 }
 .btn-ghost:hover { border-color: var(--pr); color: var(--pr2); }
 .btn-primary {
@@ -1085,6 +1085,11 @@ section { position: relative; z-index: 1; }
    ════════════════════════════════════════════════════════════ */
 
 /* ── 1024px: Tablet landscape ── */
+@media (max-width: 1140px) {
+  .nav-links          { display: none; }
+  .nav-hamburger      { display: flex; }
+  .nav-btns           { display: none; }
+}
 @media (max-width: 1024px) {
   .mockup-wrap        { display: none; }
   .hero-grid          { grid-template-columns: 1fr; gap: 36px; }
