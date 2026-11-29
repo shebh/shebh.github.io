@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /static/screenshots/
+Allow: /static/css/
+Allow: /static/js/
+Allow: /static/favicon.svg
+Allow: /static/favicon-192x192.png
 Disallow: /app/
 Disallow: /admin/
 Disallow: /api/
